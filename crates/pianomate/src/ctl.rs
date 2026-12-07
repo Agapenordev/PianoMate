@@ -95,7 +95,7 @@ const EAR_ROUND: usize = 10;
 /// Gaps between key presses shorter than this count as practice time.
 const PRACTICE_GAP_MS: f64 = 30_000.0;
 // shortcut: content is read from disk (working directory, else beside the executable); embed it for a single-file build.
-const CONTENT: &str = "content";
+pub const CONTENT: &str = "content";
 
 fn today() -> u64 {
     // shortcut: days roll over at midnight UTC, not local time; use a time-zone crate if streaks feel wrong.
@@ -735,7 +735,7 @@ impl Ctl {
     }
 
     /// Every frame of a rhythm run: move the playhead, count in, and finish when the pattern is over.
-    fn tick(&mut self) {
+    pub fn tick(&mut self) {
         let Some(start) = self.audio.click_start() else { return };
         let latency = self.save.latency_ms.unwrap_or(0.0);
         let Some(r) = self.rhythm.as_mut().filter(|r| r.running) else { return };
@@ -1110,7 +1110,7 @@ impl Ctl {
         self.update();
     }
 
-    fn save(&self) {
+    pub fn save(&self) {
         // Write beside the file, then rename, so a crash mid-write cannot destroy earlier progress.
         let tmp = self.save_path.with_extension("tmp");
         let result = fs::create_dir_all(self.save_path.parent().unwrap())

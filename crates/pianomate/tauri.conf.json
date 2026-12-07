@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PianoMate",
+  "identifier": "app.pianomate",
+  "build": {
+    "frontendDist": "../../app/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": { "script": "npm run dev", "cwd": "../../app" },
+    "beforeBuildCommand": { "script": "npm run build", "cwd": "../../app" }
+  },
+  "app": {
+    "windows": [{ "title": "PianoMate", "width": 1280, "height": 900, "minWidth": 900, "minHeight": 700 }],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self'",
+      "assetProtocol": { "enable": true, "scope": ["**/content/images/**"] }
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.png"] }
+}
