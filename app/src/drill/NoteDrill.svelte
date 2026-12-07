@@ -5,19 +5,19 @@
   import Results from './Results.svelte';
   let { view }: { view: View } = $props();
   let width = $state(1200);
-  const state = $derived(view.drill);
+  const drill = $derived(view.drill);
 </script>
 
 <div class="drill" bind:clientWidth={width}>
-  <Header {state} {width} />
+  <Header state={drill} {width} />
   <div class="body">
-    {#if state.finished}
-      <Results {state} again={() => act({ type: 'startReading' })} leave={() => act({ type: 'home' })} />
+    {#if drill.finished}
+      <Results state={drill} again={() => act({ type: 'startReading' })} leave={() => act({ type: 'home' })} />
     {:else}
-      <p class="prompt">{state.prompt}</p>
+      <p class="prompt">{drill.prompt}</p>
       <div class="sheet"><Staff items={view.staff} spaces={view.staffSpaces} rows={view.staffRows} marks={view.marks} space={22} /></div>
-      <p class="feedback" class:good={state.feedbackGood}>{state.feedback}</p>
-      <p class="tally">{state.correct} right first time</p>
+      <p class="feedback" class:good={drill.feedbackGood}>{drill.feedback}</p>
+      <p class="tally">{drill.correct} right first time</p>
     {/if}
   </div>
 </div>

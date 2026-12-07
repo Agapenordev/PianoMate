@@ -2,8 +2,7 @@
   import { view, act } from './ipc';
   import Sidebar from './shell/Sidebar.svelte';
   import Today from './shell/Today.svelte';
-  import Road from './shell/Road.svelte';
-  import StagePage from './shell/StagePage.svelte';
+  import Course from './shell/Course.svelte';
   import Practice from './shell/Practice.svelte';
   import Library from './shell/Library.svelte';
   import Setup from './shell/Setup.svelte';
@@ -61,10 +60,9 @@
       <Sidebar view={v} />
       <div class="content">
         {#if v.page === 0}<Today view={v} />
-        {:else if v.page === 1}<Road view={v} />
+        {:else if v.page === 1 || v.page === 4}<Course view={v} />
         {:else if v.page === 2}<Library view={v} />
         {:else if v.page === 3}<Setup view={v} />
-        {:else if v.page === 4}<StagePage view={v} />
         {:else if v.page === 5}<Practice view={v} />{/if}
       </div>
     {:else if v.screen === 4}
@@ -79,7 +77,8 @@
       </div>
     {/if}
   </main>
-  {#if v.showPiano}<Keyboard keys={v.keys} showKbd={v.showKbd} />{/if}
+  <!-- In lessons the keyboard sits under the music, as in every method book; elsewhere it is a setting. -->
+  {#if v.showPiano || (v.screen === 1 && (v.kind === 2 || v.kind === 4))}<Keyboard keys={v.keys} showKbd={v.showKbd} />{/if}
   </div>
 {/if}
 

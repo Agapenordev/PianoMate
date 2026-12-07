@@ -1,138 +1,123 @@
 <script lang="ts">
   import { act, img, type View } from '../ipc';
   import Page from '../widgets/Page.svelte';
-  import PageTitle from '../widgets/PageTitle.svelte';
-  import ProgressBar from '../widgets/ProgressBar.svelte';
-  import Check from '../widgets/Check.svelte';
+  import Art from '../widgets/Art.svelte';
+  import Icon from '../widgets/Icon.svelte';
+  import KeyProgress from '../widgets/KeyProgress.svelte';
   import Link from '../widgets/Link.svelte';
   let { view }: { view: View } = $props();
-  const n = $derived(view.partStages.length);
+  const here = $derived(view.stages.find((s) => s.state === 1));
+  // Seven stops around the current stage; the whole course is one click away.
+  const from = $derived(Math.max(0, Math.min(view.partStages.findIndex((s) => s.state === 1) - 1, view.partStages.length - 7)));
+  const stops = $derived(view.partStages.map((stage, i) => ({ stage, i })).slice(from, from + 7));
+  // Plan kinds: 0 note reading, 1 lesson, 3 ear training, 4 sight-reading.
+  const icons = ['find', 'course', 'rhythm', 'ear', 'play'];
 </script>
 
-<Page>
-  <PageTitle title="Today" />
+<Page column={1080}>
+  <header>
+    <h1>Today</h1>
+    <p>{view.goal.title} · {view.progressText}</p>
+  </header>
 
-  <!-- The next lesson over the goal's painting: the one bright thing on the page. -->
-  <section class="hero" style:background-image={view.goal.image ? `url("${img(view.goal.image)}")` : 'none'}>
-    <div class="scrim"></div>
-    <div class="top">
+  <!-- Next lesson beside the goal's painting: the one bright thing on the page. -->
+  <section class="hero">
+    <div class="copy">
       <p class="kicker">{view.nextUp.kicker}</p>
       <h2>{view.nextUp.title}</h2>
       <p class="source">{view.nextUp.source}</p>
-    </div>
-    <div class="bottom">
+      {#if here}
+        <div class="progress">
+          <KeyProgress count={here.total} done={here.done} current={here.done} keyWidth={Math.min(22, 320 / Math.max(1, here.total))} height={16} />
+          <span>{here.done} of {here.total} in this stage</span>
+        </div>
+      {/if}
       {#if view.nextUp.action}<button class="start" onclick={() => act({ type: 'next' })}>{view.nextUp.action}</button>{/if}
-      <div class="goal">
-        <p>{view.goal.title}</p>
-        <div style:width="240px"><ProgressBar value={view.progress} track="color-mix(in srgb, var(--picture-ink) 20%, transparent)" fill="var(--picture-accent)" /></div>
-        <small>{view.progressText}</small>
-      </div>
     </div>
+    <div class="painting" style:background-image={view.goal.image ? `url("${img(view.goal.image)}")` : 'none'}></div>
   </section>
 
-  <!-- Figures in one strip, not three boxes. -->
-  <section class="stats">
-    {#each view.stats as stat}<div><b>{stat.value}</b><span>{stat.label}</span></div>{/each}
-  </section>
+  <!-- The part of the course the learner is in, as a row of stage medallions. -->
+  <div class="head"><h3>{view.roadTitle}</h3><Link text="Open the course" onclick={() => act({ type: 'navigate', page: 1 })} /></div>
+  <div class="path">
+    {#each stops as { stage, i }}
+      <button class="stop s{stage.state}" aria-label={stage.title} onclick={() => act({ type: 'openPartStage', index: i })}>
+        <span class="medal"><Art source={stage.image} emblem={stage.emblem} lit={stage.state === 1} radius={999} />
+          {#if stage.state === 2}<i class="badge"><Icon name="check" size={12} /></i>{/if}</span>
+        <small>Stage {stage.number}</small>
+        <b>{stage.title}</b>
+      </button>
+    {/each}
+  </div>
+  <p class="line">{view.roadLine}</p>
 
   <div class="pair">
     <section class="surface plan">
       <h3>Today's practice</h3>
       {#each view.plan as item}
-        <button class="plan-row" aria-label={item.title} onclick={() => act({ type: 'planItem', kind: item.kind })}>
-          <span class="tick" class:done={item.done}>{#if item.done}<Check color="var(--on-ink)" width={10} height={8} />{/if}</span>
+        <button class="row" aria-label={item.title} onclick={() => act({ type: 'planItem', kind: item.kind })}>
+          <span class="tile" class:done={item.done}><Icon name={item.done ? 'check' : icons[item.kind] ?? 'play'} size={16} /></span>
           <span class="text"><b class:done={item.done}>{item.title}</b><small>{item.detail}</small></span>
-          <svg width="6" height="11" viewBox="0 0 6 11" fill="none" aria-hidden="true"><path d="M 0 0 L 6 5.5 L 0 11" stroke="currentColor" stroke-width="1.5" /></svg>
+          <Icon name="chevron" size={16} />
         </button>
       {/each}
     </section>
-    <section class="surface week">
-      <h3>This week</h3>
-      <p>{view.weekTotal}</p>
-      <div class="bars">
-        {#each view.week as day}
-          <div class="day">
-            <small>{day.minutes > 0 ? day.minutes : ''}</small>
-            <div class="slot"><i class:today={day.today} class:some={day.minutes > 0} style:height="max(4px, {Math.min(1, day.minutes / 30) * 100}%)"></i></div>
-            <span class:today={day.today}>{day.label}</span>
-          </div>
-        {/each}
-      </div>
+    <section class="surface stats">
+      {#each view.stats as stat}<div><b>{stat.value}</b><span>{stat.label}</span></div>{/each}
     </section>
   </div>
-
-  <!-- The current part of the road -->
-  <div class="road-head"><h3>{view.roadTitle}</h3><Link text="See the whole road" onclick={() => act({ type: 'navigate', page: 1 })} /></div>
-  <div class="dots">
-    {#each view.partStages as stage, i}
-      <button class="dot-cell" aria-label={stage.title} onclick={() => act({ type: 'openPartStage', index: i })}>
-        <i class="line" style:left={i === 0 ? '50%' : '0'} style:right={i === n - 1 ? '50%' : '0'}></i>
-        {#if stage.state === 2 && i < n - 1}<i class="line lit" style:left="50%" style:right="0"></i>{/if}
-        {#if stage.state !== 0 && i > 0}<i class="line lit" style:left="0" style:right="50%"></i>{/if}
-        <span class="dot s{stage.state}">{#if stage.state === 2}<Check color="var(--on-ink)" width={11} height={8} />{:else}{stage.number}{/if}</span>
-      </button>
-    {/each}
-  </div>
-  <p class="road-line">{view.roadLine}</p>
 </Page>
 
 <style>
-  .hero { position: relative; height: 320px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 32px; border-radius: 20px; overflow: hidden; background: var(--picture) center / cover no-repeat; }
-  .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--picture) 95%, transparent) 0%, color-mix(in srgb, var(--picture) 80%, transparent) 45%, color-mix(in srgb, var(--picture) 6%, transparent) 100%); }
-  .top, .bottom { position: relative; }
-  .top { display: flex; flex-direction: column; gap: 8px; }
-  .top p, .top h2, .goal p { margin: 0; }
-  .kicker { font-size: 13px; font-weight: 500; color: var(--picture-accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  h2 { max-width: 520px; font: 400 44px/1.1 var(--serif); color: var(--picture-ink); }
-  .source { max-width: 480px; font-size: 15px; color: var(--picture-muted); }
-  .bottom { display: flex; align-items: center; gap: 24px; }
-  .start { height: 44px; padding: 0 24px; border: 0; border-radius: 10px; background: var(--picture-ink); color: var(--picture); font-size: 15px; font-weight: 500; cursor: pointer; transition: background 140ms; }
-  .start:hover { background: color-mix(in srgb, var(--picture-ink), #fff 5%); }
-  .start:active { background: color-mix(in srgb, var(--picture-ink), #000 10%); }
-  .goal { width: 440px; display: flex; flex-direction: column; gap: 8px; }
-  .goal p { font-size: 13px; font-weight: 500; color: var(--picture-ink); }
-  .goal small { font-size: 12px; color: var(--picture-muted); }
+  header { display: flex; flex-direction: column; gap: 6px; padding-bottom: 28px; }
+  h1, header p { margin: 0; }
+  h1 { font: 400 44px/1.1 var(--serif); color: var(--ink); }
+  header p { font-size: 14px; color: var(--muted); }
 
-  .surface { border: 1px solid var(--hairline); border-radius: 16px; background: var(--ivory); }
-  .stats { display: flex; height: 88px; margin-top: 16px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--ivory); }
-  .stats div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-left: 24px; }
-  .stats div + div { border-left: 1px solid var(--hairline); }
-  .stats b { font-size: 28px; font-weight: 500; color: var(--ink); line-height: 1.2; }
-  .stats span { font-size: 13px; color: var(--muted); }
+  .hero { height: 340px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--hairline); border-radius: 20px; background: var(--ivory); }
+  .copy { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 36px 40px; }
+  .copy p, h2 { margin: 0; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--accent); }
+  h2 { font: 400 44px/1.08 var(--serif); color: var(--ink); }
+  .source { font-size: 14px; color: var(--muted); }
+  .progress { display: flex; align-items: center; gap: 12px; padding: 8px 0 12px; font-size: 12px; color: var(--muted); }
+  .start { align-self: flex-start; height: 44px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 500; cursor: pointer; transition: background 140ms; }
+  .start:hover { background: color-mix(in srgb, var(--ink), #000 8%); }
+  .painting { background: var(--picture) center / cover no-repeat; }
 
-  .pair { display: flex; gap: 16px; margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 40px; padding-bottom: 16px; }
   h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .path { display: flex; position: relative; }
+  /* The line the medallions sit on. */
+  .path::before { content: ''; position: absolute; left: 40px; right: 40px; top: 42px; height: 2px; background: var(--hairline); }
+  .stop { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px; border: 0; background: none; cursor: pointer; text-align: center; }
+  .medal { position: relative; width: 84px; height: 84px; margin-bottom: 8px; padding: 3px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1.5px var(--hairline); transition: box-shadow 140ms; }
+  .stop:hover .medal { box-shadow: 0 0 0 1.5px var(--faint); }
+  .s1 .medal { box-shadow: 0 0 0 2px var(--accent); }
+  .s0 .medal :global(.art) { opacity: 0.55; }
+  .badge { position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--paper); background: var(--good); color: var(--on-ink); }
+  .stop small { font-size: 11px; color: var(--muted); }
+  .s1 small { color: var(--accent); font-weight: 500; }
+  .stop b { max-width: 100%; font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .s0 b { color: var(--muted); }
+  .line { margin: 16px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+  .pair { display: flex; gap: 16px; margin-top: 40px; }
+  .surface { border: 1px solid var(--hairline); border-radius: 16px; background: var(--ivory); }
   .plan { flex: 3 1 0; display: flex; flex-direction: column; gap: 2px; padding: 20px 12px 12px; }
   .plan h3 { padding: 0 0 8px 12px; }
-  .plan-row { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; color: var(--faint); cursor: pointer; transition: background 140ms; }
-  .plan-row:hover { background: var(--paper-deep); color: var(--ink); }
-  .tick { width: 20px; height: 20px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; border: 1.5px solid var(--faint); }
-  .tick.done { border: 0; background: var(--good); }
+  .row { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; color: var(--faint); cursor: pointer; transition: background 140ms; }
+  .row:hover { background: var(--paper-deep); color: var(--ink); }
+  .tile { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--paper-deep); color: var(--muted); }
+  .tile.done { background: var(--good-soft); color: var(--good); }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .text b, .text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .text b { font-size: 14px; font-weight: 500; color: var(--ink); }
   .text b.done { color: var(--muted); }
   .text small { font-size: 13px; color: var(--muted); }
-  .week { flex: 2 1 0; display: flex; flex-direction: column; gap: 4px; padding: 20px 24px 24px; }
-  .week p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
-  .bars { flex: 1; min-height: 140px; display: flex; gap: 8px; }
-  .day { flex: 1; display: flex; flex-direction: column; gap: 8px; text-align: center; }
-  .day small { font-size: 11px; color: var(--muted); height: 16px; }
-  .slot { flex: 1; position: relative; }
-  .slot i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; background: var(--paper-deep); transition: height 300ms ease-out; }
-  .slot i.some { background: var(--muted); }
-  .slot i.today { background: var(--accent); }
-  .day span { font-size: 12px; color: var(--muted); }
-  .day span.today { font-weight: 600; color: var(--ink); }
-
-  .road-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 40px; padding-bottom: 12px; }
-  .dots { display: flex; }
-  .dot-cell { flex: 1; position: relative; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .line { position: absolute; top: 15px; height: 2px; background: var(--hairline); }
-  .line.lit { background: var(--muted); }
-  .dot { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--faint); background: var(--paper); font-size: 11px; font-weight: 500; color: var(--muted); }
-  .dot-cell:hover .dot.s0 { border-color: var(--ink); }
-  .dot.s1 { width: 28px; height: 28px; border: 0; background: var(--accent); color: var(--on-accent); }
-  .dot.s2 { border: 0; background: var(--ink); }
-  .road-line { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .stats { flex: 2 1 0; display: flex; flex-direction: column; }
+  .stats div { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 24px; }
+  .stats div + div { border-top: 1px solid var(--hairline); }
+  .stats b { font: 400 34px/1.1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 13px; color: var(--muted); }
 </style>

@@ -25,7 +25,7 @@ export interface View {
   roadTitle: string; roadLine: string; stages: StageCard[]; stage: StageCard; stageKicker: string; cards: Card[]; books: BookCard[];
   calibration: Card; names: boolean; readingLevels: string[]; readingLevel: number; readingStats: Stat[]; weakNotes: Stat[];
   earLevels: string[]; earLevel: number; earStats: Stat[]; readingArt: string; earArt: string; drill: DrillState;
-  lessonTitle: string; lessonSource: string; step: number; stepCount: number; kind: number; body: string; staff: StaffItem[];
+  lessonTitle: string; lessonSource: string; step: number; stepCount: number; stepKinds: number[]; kind: number; body: string; staff: StaffItem[];
   figure: string; diagramKeys: DiagramKey[]; diagramArcs: DiagramArc[]; diagramWhites: number; diagramRows: number; handsLit: boolean[];
   staffSpaces: number; staffRows: number; marks: number[]; choices: Choice[]; canContinue: boolean; action: string; feedback: string;
   feedbackGood: boolean; hasNext: boolean; calibrationTaps: number; calibrationResult: string; showPiano: boolean; echoMidi: boolean;

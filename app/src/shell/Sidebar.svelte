@@ -1,17 +1,17 @@
 <script lang="ts">
   import { act, type View } from '../ipc';
-  import ProgressBar from '../widgets/ProgressBar.svelte';
+  import Icon from '../widgets/Icon.svelte';
+  import KeyProgress from '../widgets/KeyProgress.svelte';
   let { view }: { view: View } = $props();
 
-  // Icons are path commands in a 20 × 20 box.
-  const items = [
-    { label: 'Today', page: 0, icon: 'M 3 9.5 L 10 3 L 17 9.5 M 5 8 V 17 H 15 V 8' },
-    { label: 'My road', page: 1, icon: 'M 4 17 L 8 10 L 12 13 L 16 4 M 16 4 L 12.5 5 M 16 4 L 17 7.5' },
-    { label: 'Practice', page: 5, icon: 'M 10 3 V 17 M 6 6 V 14 M 14 6 V 14 M 2.5 8.5 V 11.5 M 17.5 8.5 V 11.5' },
-    { label: 'Library', page: 2, icon: 'M 4 4 H 9 V 17 H 4 Z M 9 6 H 13 V 17 H 9 M 13.5 7 L 16.5 6.3 L 18 16.3 L 15 17 Z' },
-    { label: 'Setup', page: 3, icon: 'M 3 6 H 17 M 3 14 H 17 M 7 3.5 V 8.5 M 13 11.5 V 16.5' },
+  const learn = [
+    { label: 'Today', page: 0, icon: 'home' },
+    { label: 'Course', page: 1, icon: 'course' },
+    { label: 'Practice', page: 5, icon: 'practice' },
+    { label: 'Library', page: 2, icon: 'library' },
   ];
   const active = (page: number) => view.page === page || (page === 1 && view.page === 4);
+  const here = $derived(view.stages.find((s) => s.state === 1));
 </script>
 
 <nav>
@@ -23,37 +23,58 @@
     </svg>
     PianoMate
   </div>
-  {#each items as item}
+
+  {#each learn as item}
     <button class="item" class:active={active(item.page)} onclick={() => act({ type: 'navigate', page: item.page })}>
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={item.icon} stroke="currentColor" stroke-width="1.5" /></svg>
-      {item.label}
+      <Icon name={item.icon} />{item.label}
     </button>
   {/each}
+
+  {#if view.nextUp.action}
+    <!-- Where the learner is: one click back into the lesson. -->
+    <button class="resume" aria-label="Up next: {view.nextUp.title}" onclick={() => act({ type: 'next' })}>
+      <span class="label">Up next</span>
+      <b>{view.nextUp.title}</b>
+      {#if here}
+        <span class="stage">Stage {here.number} · {here.title}</span>
+        <KeyProgress count={here.total} done={here.done} current={here.done} height={12} />
+      {/if}
+    </button>
+  {/if}
+
   <div class="grow"></div>
-  <div class="goal">
-    <div class="row"><span>Your goal</span><span class="streak">{view.streak}</span></div>
-    <p>{view.goal.title}</p>
-    <ProgressBar value={view.progress} />
-    <span>{view.progressShort}</span>
+
+  <div class="week" aria-label="This week">
+    <div class="row"><span>This week</span><span class="streak">{view.streak}</span></div>
+    <div class="days">
+      {#each view.week as day}<span class="day" class:today={day.today}><i class:some={day.minutes > 0}></i>{day.label}</span>{/each}
+    </div>
   </div>
-  <div class="device">
-    <i class:on={view.midiConnected}></i>
-    <span>{view.device}</span>
-  </div>
+  <button class="item" class:active={active(3)} onclick={() => act({ type: 'navigate', page: 3 })}><Icon name="settings" />Settings</button>
+  <div class="device"><i class:on={view.midiConnected}></i><span>{view.device}</span></div>
 </nav>
 
 <style>
-  nav { width: 248px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 24px 16px 16px; background: var(--night); border-right: 1px solid var(--hairline); }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 0 24px 12px; font-size: 18px; font-weight: 600; color: var(--ink); }
-  .item { height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background 140ms; }
-  .item:hover { background: var(--ivory); }
+  nav { width: 256px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 20px 12px 16px; background: var(--night); border-right: 1px solid var(--hairline); overflow-y: auto; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 0 24px 12px; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .item { height: 36px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background 140ms, color 140ms; }
+  .item:hover { background: var(--ivory); color: var(--ink); }
   .item.active { background: var(--paper-deep); border-color: var(--hairline); color: var(--ink); }
-  .grow { flex: 1; }
-  .goal { display: flex; flex-direction: column; gap: 8px; padding: 12px; font-size: 12px; color: var(--muted); }
+  .resume { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--ivory); text-align: left; cursor: pointer; transition: border-color 140ms; }
+  .resume:hover { border-color: var(--accent); }
+  .label { font-size: 12px; font-weight: 500; color: var(--accent); }
+  .resume b { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .stage { font-size: 12px; color: var(--muted); padding-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grow { flex: 1; min-height: 24px; }
+  .week { display: flex; flex-direction: column; gap: 10px; padding: 12px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
   .row { display: flex; justify-content: space-between; }
-  .streak { font-weight: 500; color: var(--accent); }
-  .goal p { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink); }
-  .device { display: flex; gap: 8px; padding: 12px 12px 0; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--muted); }
+  .streak { font-weight: 500; color: var(--ink); }
+  .days { display: flex; justify-content: space-between; }
+  .day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--faint); }
+  .day.today { color: var(--ink); }
+  .day i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--faint); }
+  .day i.some { border: 0; background: var(--accent); }
+  .device { display: flex; gap: 8px; margin-top: 8px; padding: 12px 12px 0; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--muted); }
   .device i { width: 8px; height: 8px; margin-top: 5px; flex-shrink: 0; border-radius: 4px; background: var(--faint); }
   .device i.on { background: var(--good); }
 </style>

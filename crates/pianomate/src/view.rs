@@ -220,6 +220,8 @@ pub struct View {
     pub lesson_source: String,
     pub step: i32,
     pub step_count: i32,
+    /// 0 Explain, 1 Quiz, 2 Play, 3 PlayRhythm, 4 Find: one per step, for the step bar.
+    pub step_kinds: Vec<i32>,
     /// 0 explain, 1 quiz, 2 play, 3 rhythm, 4 find.
     pub kind: i32,
     pub body: String,

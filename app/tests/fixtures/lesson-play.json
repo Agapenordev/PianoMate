@@ -1820,6 +1820,11 @@
   "lessonSource": "French song \"Ah, vous dirai-je, maman\", theme of Mozart's Variations K. 265 (1781)",
   "step": 1,
   "stepCount": 3,
+  "stepKinds": [
+    0,
+    2,
+    2
+  ],
   "kind": 2,
   "body": "The theme with a simple bass: one note per chord.",
   "staff": [

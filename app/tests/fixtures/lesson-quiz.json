@@ -1820,6 +1820,14 @@
   "lessonSource": "",
   "step": 3,
   "stepCount": 6,
+  "stepKinds": [
+    0,
+    0,
+    2,
+    1,
+    0,
+    2
+  ],
   "kind": 1,
   "body": "Which note sits just left of every group of two black keys?",
   "staff": [],

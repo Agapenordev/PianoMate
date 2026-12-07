@@ -5,16 +5,16 @@
   import Results from './Results.svelte';
   let { view }: { view: View } = $props();
   let width = $state(1200);
-  const state = $derived(view.drill);
+  const drill = $derived(view.drill);
 </script>
 
 <div class="drill" bind:clientWidth={width}>
-  <Header {state} {width} />
+  <Header state={drill} {width} />
   <div class="body">
-    {#if state.finished}
-      <Results {state} again={() => act({ type: 'startEar' })} leave={() => act({ type: 'home' })} />
+    {#if drill.finished}
+      <Results state={drill} again={() => act({ type: 'startEar' })} leave={() => act({ type: 'home' })} />
     {:else}
-      <p class="prompt">{state.prompt}</p>
+      <p class="prompt">{drill.prompt}</p>
       <button class="play" aria-label="Play the interval again" onclick={() => act({ type: 'replay' })}>
         <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M 0 0 L 28 16 L 0 32 Z" fill="var(--on-ink)" /></svg>
       </button>
@@ -22,7 +22,7 @@
       <div class="choices">
         {#each view.choices as choice, i}<ChoiceBtn {choice} index={i} onclick={() => act({ type: 'choose', index: i })} />{/each}
       </div>
-      <p class="feedback" class:good={state.feedbackGood}>{state.feedback}</p>
+      <p class="feedback" class:good={drill.feedbackGood}>{drill.feedback}</p>
     {/if}
   </div>
 </div>

@@ -304,6 +304,10 @@ impl Ctl {
                 _ => {}
             };
         }
+        if page == 1 {
+            // The course page opens on the stage the learner is in.
+            self.stage_open = self.current_stage().unwrap_or(0);
+        }
         self.page = page;
         self.show();
     }
@@ -1230,6 +1234,18 @@ impl Ctl {
             app.lesson_source = session.lesson.source.as_str().into();
             app.step = session.step as i32;
             app.step_count = session.lesson.steps.len() as i32;
+            app.step_kinds = session
+                .lesson
+                .steps
+                .iter()
+                .map(|s| match s {
+                    Step::Explain { .. } => 0,
+                    Step::Quiz { .. } => 1,
+                    Step::Play { .. } => 2,
+                    Step::PlayRhythm { .. } => 3,
+                    Step::Find { .. } => 4,
+                })
+                .collect();
             app.has_next = path.iter().position(|i| i == index).is_some_and(|at| at + 1 < path.len());
             let Some(step) = session.current() else {
                 let stars = if session.lesson.id.starts_with("practice-") { 0 } else { self.stars(*index) };
@@ -2099,6 +2115,28 @@ mod tests {
         at_first_play(&mut c, "f04-thirds-rests-c-chord");
         c.handle(early.into_iter().next().unwrap());
         assert!(c.view().keys.iter().all(|k| k.state == 0));
+    }
+
+    #[test]
+    fn lesson_view_lists_the_kind_of_every_step() {
+        let (mut c, _rx) = test_ctl_with(Save::default());
+        cmd(&mut c, Cmd::PickGoal { index: 0 });
+        cmd(&mut c, Cmd::Next);
+        let v = c.view();
+        assert_eq!(v.screen, 1);
+        assert_eq!(v.step_kinds.len() as i32, v.step_count);
+        assert_eq!(v.step_kinds[v.step as usize], v.kind);
+        assert!(v.step_kinds.iter().all(|k| (0..=4).contains(k)));
+    }
+
+    #[test]
+    fn course_page_opens_on_the_current_stage() {
+        let (mut c, _rx) = test_ctl_with(Save::default());
+        cmd(&mut c, Cmd::PickGoal { index: 0 });
+        cmd(&mut c, Cmd::OpenStage { index: 3 });
+        cmd(&mut c, Cmd::Navigate { page: 1 });
+        assert_eq!(c.view().stage.number, "1");
+        assert!(!c.view().cards.is_empty());
     }
 
     #[test]
