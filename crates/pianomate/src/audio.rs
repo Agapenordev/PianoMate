@@ -6,7 +6,7 @@ use std::{
     fs::File,
     io::BufReader,
     sync::{
-        Arc, LazyLock, Mutex,
+        Arc, LazyLock, Mutex, mpsc,
         atomic::{AtomicU64, Ordering},
     },
     time::Instant,
@@ -33,9 +33,8 @@ pub fn now_ms() -> f64 {
     START.elapsed().as_secs_f64() * 1000.0
 }
 
+/// Send + Sync: the cpal stream (not Send) lives on its own parked thread for the app's lifetime.
 pub struct Audio {
-    /// Keeps the output running until dropped.
-    _stream: cpal::Stream,
     /// One-line description of the audio setup.
     pub info: String,
     click_start: Arc<AtomicU64>,
@@ -47,27 +46,29 @@ impl Audio {
         now_ms(); // start the clock here, not on the realtime thread
         let file = File::open(sf_path).map_err(|e| format!("cannot open SoundFont {sf_path}: {e}"))?;
         let sf = Arc::new(SoundFont::new(&mut BufReader::new(file))?);
-
-        let device = cpal::default_host().default_output_device().ok_or("no audio output device")?;
-        let supported = device.default_output_config()?;
-        // shortcut: f32 output only (what PipeWire/CoreAudio/WASAPI give by default); convert samples if a device needs i16.
-        if supported.sample_format() != cpal::SampleFormat::F32 {
-            return Err(format!("audio device wants {}, only f32 is supported", supported.sample_format()).into());
-        }
-        let mut config: cpal::StreamConfig = supported.into();
         let click_start = Arc::new(AtomicU64::new(f64::NAN.to_bits()));
-        // Small buffer for low key-to-sound latency; fall back to the device default if refused.
-        config.buffer_size = cpal::BufferSize::Fixed(256);
-        let (stream, tx, buffer) = match build_stream(&device, &config, &sf, &click_start) {
-            Ok((s, tx)) => (s, tx, format!("256 frames ({:.1} ms)", 256e3 / config.sample_rate as f64)),
-            Err(_) => {
-                config.buffer_size = cpal::BufferSize::Default;
-                let (s, tx) = build_stream(&device, &config, &sf, &click_start)?;
-                (s, tx, "device default".to_string())
+        let (ready, started) = mpsc::channel();
+        let shared = click_start.clone();
+        std::thread::spawn(move || match open_output(&sf, &shared) {
+            Ok((stream, tx, info)) => {
+                let _ = ready.send(Ok((tx, info)));
+                let _keep = stream;
+                loop {
+                    std::thread::park();
+                }
             }
-        };
-        stream.play()?;
-        Ok(Audio { _stream: stream, info: format!("{} Hz, buffer {buffer}", config.sample_rate), click_start, tx: Arc::new(Mutex::new(tx)) })
+            Err(e) => {
+                let _ = ready.send(Err(e.to_string()));
+            }
+        });
+        let (tx, info) = started.recv()??;
+        Ok(Audio { info, click_start, tx: Arc::new(Mutex::new(tx)) })
+    }
+
+    /// No sound at all, for when there is no SoundFont or output device. `reason` says why.
+    pub fn silent(reason: &str) -> Audio {
+        let (tx, _) = rtrb::RingBuffer::new(1);
+        Audio { info: reason.into(), click_start: Arc::new(AtomicU64::new(f64::NAN.to_bits())), tx: Arc::new(Mutex::new(tx)) }
     }
 
     /// A handle any thread can use to send messages to the audio thread.
@@ -101,6 +102,29 @@ struct Metronome {
     freq: f32,
     phase: f32,
     level: f32,
+}
+
+/// Opens the default output and starts the synth on it.
+fn open_output(sf: &Arc<SoundFont>, click_start: &Arc<AtomicU64>) -> Result<(cpal::Stream, rtrb::Producer<Msg>, String), Box<dyn Error>> {
+    let device = cpal::default_host().default_output_device().ok_or("no audio output device")?;
+    let supported = device.default_output_config()?;
+    // shortcut: f32 output only (what PipeWire/CoreAudio/WASAPI give by default); convert samples if a device needs i16.
+    if supported.sample_format() != cpal::SampleFormat::F32 {
+        return Err(format!("audio device wants {}, only f32 is supported", supported.sample_format()).into());
+    }
+    let mut config: cpal::StreamConfig = supported.into();
+    // Small buffer for low key-to-sound latency; fall back to the device default if refused.
+    config.buffer_size = cpal::BufferSize::Fixed(256);
+    let (stream, tx, buffer) = match build_stream(&device, &config, sf, click_start) {
+        Ok((s, tx)) => (s, tx, format!("256 frames ({:.1} ms)", 256e3 / config.sample_rate as f64)),
+        Err(_) => {
+            config.buffer_size = cpal::BufferSize::Default;
+            let (s, tx) = build_stream(&device, &config, sf, click_start)?;
+            (s, tx, "device default".to_string())
+        }
+    };
+    stream.play()?;
+    Ok((stream, tx, format!("{} Hz, buffer {buffer}", config.sample_rate)))
 }
 
 fn build_stream(
@@ -228,5 +252,25 @@ impl Midi {
             }
         }
         changed
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn audio_is_send_and_sync() {
+        fn check<T: Send + Sync>() {}
+        check::<Audio>();
+    }
+
+    #[test]
+    fn silent_audio_reports_reason_and_ignores_messages() {
+        let a = Audio::silent("No SoundFont at assets/piano.sf2");
+        assert_eq!(a.info, "No SoundFont at assets/piano.sf2");
+        a.sender()(Msg::Midi([0x90, 60, 100]));
+        a.click(80.0, 4);
+        assert_eq!(a.click_start(), None);
     }
 }
