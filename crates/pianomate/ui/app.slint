@@ -26,7 +26,6 @@ export component App inherits Window {
     in property <string> progress-text;
     in property <string> progress-short;
     in property <string> streak;
-    in property <string> greeting;
     in property <NextUp> next-up;
     in property <[Stat]> stats;
     in property <[PlanItem]> plan;
@@ -147,6 +146,7 @@ export component App inherits Window {
     callback choose(index: int);
 
     title: "PianoMate";
+    default-font-family: Theme.sans;
     background: Theme.paper;
     preferred-width: 1280px;
     preferred-height: 900px;
@@ -193,7 +193,6 @@ export component App inherits Window {
                 Rectangle {
                     horizontal-stretch: 1;
                     if root.screen == 0 && root.page == 0: Today {
-                        greeting: root.greeting;
                         goal: root.goal;
                         progress: root.progress;
                         progress-text: root.progress-text;

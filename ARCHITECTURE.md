@@ -113,7 +113,7 @@ Key methods: `navigate`, `open`, `enter_step`, `played`, `start_rhythm` / `tick`
 | `widgets.slint` | Buttons, chips, cards, toggles, page scaffolding |
 | `theme.slint` | `Theme` global: all colours and fonts for light and dark |
 
-Never hard-code a colour; use `Theme`. Fonts (Bravura, EB Garamond) are embedded at compile time.
+Never hard-code a colour; use `Theme`. Fonts (Bravura, Figtree, Instrument Serif) are embedded at compile time. Lesson progress is drawn as a strip of piano keys (`KeyProgress` in `widgets.slint`), and music is always drawn on `Theme.sheet`.
 
 ### Persistence
 

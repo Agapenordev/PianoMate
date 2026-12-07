@@ -1629,10 +1629,9 @@ impl Ctl {
         app.set_goal(self.goal_card(goal));
         app.set_progress(if total == 0 { 0.0 } else { done as f32 / total as f32 });
         app.set_progress_short(format!("{done} of {total} lessons").into());
-        app.set_progress_text(format!("{done} of {total} lessons written so far · {} stages on this road", road.len()).into());
+        app.set_progress_text(format!("{done} of {total} lessons · {} stages on this road", road.len()).into());
         let streak = self.streak();
         app.set_streak(if streak > 0 { format!("{streak}-day streak").into() } else { "".into() });
-        app.set_greeting(if self.save.days.is_empty() { "Welcome".into() } else { "Welcome back".into() });
         let mastered = drill::note_pool(3).iter().filter(|c| self.save.cards.get(&c.key()).is_some_and(|s| s.seen >= 3 && (s.missed as f32) < 0.15 * s.seen as f32 && s.ms < 1500.0)).count();
         app.set_stats(ModelRc::new(VecModel::from(vec![
             Stat { value: lessons_done.to_string().into(), label: "Lessons completed".into() },

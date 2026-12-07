@@ -4,17 +4,17 @@ export component Btn inherits Rectangle {
     in property <string> text;
     in property <bool> primary: true;
     in property <bool> enabled: true;
-    in property <length> pad: 30px;
+    in property <length> pad: 20px;
     callback clicked;
 
-    height: 46px;
-    border-radius: 8px;
+    height: 44px;
+    border-radius: 10px;
     border-width: root.primary ? 0 : 1px;
-    border-color: ta.has-hover ? Theme.ink : Theme.faint;
-    background: !root.primary ? (ta.has-hover ? Theme.paper-deep : transparent)
-        : !root.enabled ? Theme.hairline
-        : ta.pressed ? Theme.brass : ta.has-hover ? Theme.brass : Theme.ink;
-    animate background, border-color { duration: 120ms; }
+    border-color: ta.has-hover ? Theme.faint : Theme.hairline;
+    background: !root.primary ? (ta.has-hover ? Theme.paper-deep : Theme.raised)
+        : !root.enabled ? Theme.paper-deep
+        : ta.pressed ? Theme.ink.darker(12%) : ta.has-hover ? Theme.ink.darker(6%) : Theme.ink;
+    animate background, border-color { duration: 140ms; }
 
     accessible-role: button;
     accessible-label: root.text;
@@ -32,8 +32,8 @@ export component Btn inherits Rectangle {
         Text {
             text: root.text;
             font-size: 15px;
-            font-weight: 600;
-            color: !root.primary ? Theme.ink : root.enabled ? (ta.has-hover ? #ffffff : Theme.on-ink) : Theme.muted;
+            font-weight: 500;
+            color: !root.primary ? Theme.ink : root.enabled ? Theme.on-ink : Theme.faint;
             vertical-alignment: center;
             horizontal-alignment: center;
         }
@@ -53,8 +53,8 @@ export component Link inherits Rectangle {
     label := Text {
         text: root.text;
         font-size: 13px;
-        font-weight: 600;
-        color: ta.has-hover ? Theme.ink : Theme.brass;
+        font-weight: 500;
+        color: ta.has-hover ? Theme.ink : Theme.muted;
     }
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -65,9 +65,9 @@ export component Link inherits Rectangle {
 export component ProgressBar inherits Rectangle {
     in property <float> value; // 0 to 1
     in property <color> track: Theme.hairline;
-    in property <color> fill: Theme.brass;
+    in property <color> fill: Theme.accent;
 
-    height: 6px;
+    height: 4px;
     border-radius: self.height / 2;
     background: root.track;
     Rectangle {
@@ -76,6 +76,44 @@ export component ProgressBar inherits Rectangle {
         border-radius: parent.border-radius;
         background: root.fill;
         animate width { duration: 300ms; easing: ease-out; }
+    }
+}
+
+// Progress drawn as a strip of piano keys: finished keys are ivory, the current one is lit.
+// Black keys sit between white ones in the real 2 + 3 pattern, so it always reads as a keyboard.
+export component KeyProgress inherits Rectangle {
+    in property <int> count;
+    in property <int> done;
+    in property <int> current: -1; // lit key, or -1
+    in property <length> key-width: 0; // 0: share the available width
+
+    property <length> kw: root.key-width > 0 ? root.key-width : root.width / max(1, root.count);
+    property <length> gap: root.kw >= 8px ? 2px : 1px;
+    preferred-width: root.count * root.key-width;
+    height: 14px;
+    accessible-role: progress-indicator;
+    accessible-value: "\{root.done} of \{root.count}";
+
+    for i in root.count: Rectangle {
+        x: i * root.kw;
+        width: root.kw - root.gap;
+        border-bottom-left-radius: min(3px, self.width / 3);
+        border-bottom-right-radius: self.border-bottom-left-radius;
+        background: i == root.current ? Theme.accent : i < root.done ? Theme.ink : Theme.paper-deep;
+        animate background { duration: 240ms; }
+    }
+    // In each octave of seven white keys, black keys follow keys 1, 2, 4, 5 and 6.
+    if root.kw >= 12px: Rectangle {
+        for i in root.count - 1: Rectangle {
+            visible: Math.mod(i, 7) != 2 && Math.mod(i, 7) != 6;
+            x: (i + 1) * root.kw - root.gap / 2 - self.width / 2;
+            y: 0;
+            width: root.kw * 0.45;
+            height: root.height * 0.55;
+            border-bottom-left-radius: 2px;
+            border-bottom-right-radius: 2px;
+            background: Theme.night;
+        }
     }
 }
 
@@ -108,11 +146,11 @@ export component Check inherits Path {
 // A card surface.
 export component Card inherits Rectangle {
     in property <bool> hover;
-    border-radius: 12px;
+    border-radius: 16px;
     border-width: 1px;
     border-color: root.hover ? Theme.faint : Theme.hairline;
     background: root.hover ? Theme.raised : Theme.ivory;
-    animate background, border-color { duration: 120ms; }
+    animate background, border-color { duration: 140ms; }
 }
 
 export component CheckBox inherits Rectangle {
@@ -120,13 +158,13 @@ export component CheckBox inherits Rectangle {
     in property <string> label; // for screen readers
     callback toggled;
 
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 6px;
     border-width: root.checked ? 0 : 1.5px;
     border-color: ta.has-hover ? Theme.ink : Theme.faint;
     background: root.checked ? Theme.good : transparent;
-    animate background { duration: 120ms; }
+    animate background { duration: 140ms; }
     accessible-role: checkbox;
     accessible-checked: root.checked;
     accessible-label: root.label;
@@ -136,7 +174,7 @@ export component CheckBox inherits Rectangle {
         y: (parent.height - self.height) / 2;
         width: 12px;
         height: 9px;
-        color: #ffffff;
+        color: Theme.on-ink;
     }
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -149,11 +187,13 @@ export component Toggle inherits Rectangle {
     in property <string> label;
     callback toggled;
 
-    width: 44px;
-    height: 26px;
-    border-radius: 13px;
-    background: root.on ? Theme.brass : Theme.hairline;
-    animate background { duration: 150ms; }
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+    background: root.on ? Theme.accent : Theme.paper-deep;
+    border-width: root.on ? 0 : 1px;
+    border-color: Theme.hairline;
+    animate background { duration: 160ms; }
     accessible-role: switch;
     accessible-checked: root.on;
     accessible-label: root.label;
@@ -161,13 +201,11 @@ export component Toggle inherits Rectangle {
     Rectangle {
         x: root.on ? parent.width - self.width - 3px : 3px;
         y: 3px;
-        width: 20px;
-        height: 20px;
-        border-radius: 10px;
-        background: #ffffff;
-        drop-shadow-blur: 3px;
-        drop-shadow-color: #00000040;
-        animate x { duration: 150ms; easing: ease-out; }
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: root.on ? Theme.on-accent : Theme.muted;
+        animate x { duration: 160ms; easing: ease-out; }
     }
     TouchArea {
         mouse-cursor: pointer;
@@ -181,13 +219,13 @@ export component Chip inherits Rectangle {
     in property <bool> selected;
     callback clicked;
 
-    height: 34px;
-    min-width: label.preferred-width + 28px;
-    border-radius: 17px;
+    height: 32px;
+    min-width: label.preferred-width + 24px;
+    border-radius: 8px;
     border-width: 1px;
-    border-color: root.selected ? Theme.ink : ta.has-hover ? Theme.faint : Theme.hairline;
-    background: root.selected ? Theme.ink : ta.has-hover ? Theme.paper-deep : transparent;
-    animate background { duration: 120ms; }
+    border-color: root.selected ? Theme.accent : ta.has-hover ? Theme.faint : Theme.hairline;
+    background: root.selected ? Theme.accent-soft : ta.has-hover ? Theme.paper-deep : transparent;
+    animate background, border-color { duration: 140ms; }
     accessible-role: button;
     accessible-label: root.text;
     accessible-checked: root.selected;
@@ -195,8 +233,8 @@ export component Chip inherits Rectangle {
     label := Text {
         text: root.text;
         font-size: 13px;
-        font-weight: root.selected ? 600 : 400;
-        color: root.selected ? Theme.on-ink : Theme.ink;
+        font-weight: 500;
+        color: root.selected ? Theme.ink : Theme.muted;
     }
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -206,15 +244,15 @@ export component Chip inherits Rectangle {
 
 // A page inside the shell: scrolls vertically, content in a centred column.
 export component Page inherits Rectangle {
-    in property <length> column: 820px;
+    in property <length> column: 960px;
 
     Flickable {
-        content-height: max(self.height, inner.preferred-height + 80px);
+        content-height: max(self.height, inner.preferred-height + 96px);
         HorizontalLayout {
             alignment: center;
-            padding-top: 40px;
+            padding-top: 48px;
             inner := VerticalLayout {
-                width: min(root.column, root.width - 72px);
+                width: min(root.column, root.width - 80px);
                 alignment: start;
                 @children
             }
@@ -227,18 +265,18 @@ export component PageTitle inherits VerticalLayout {
     in property <string> title;
     in property <string> subtitle;
 
-    spacing: 6px;
-    padding-bottom: 26px;
+    spacing: 8px;
+    padding-bottom: 32px;
     if root.kicker != "": Text {
         text: root.kicker;
         font-size: 13px;
-        font-weight: 600;
-        color: Theme.brass;
+        font-weight: 500;
+        color: Theme.muted;
     }
     Text {
         text: root.title;
         font-family: Theme.serif;
-        font-size: 42px;
+        font-size: 48px;
         color: Theme.ink;
         wrap: word-wrap;
     }
@@ -255,12 +293,10 @@ export component SectionHead inherits VerticalLayout {
     in property <string> note;
 
     HorizontalLayout {
-        padding-left: 2px;
-        padding-right: 2px;
-        padding-bottom: 10px;
+        padding-bottom: 12px;
         Text {
             text: root.title;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 600;
             color: Theme.ink;
         }
@@ -273,8 +309,7 @@ export component SectionHead inherits VerticalLayout {
     }
     Rectangle {
         height: 1px;
-        background: Theme.ink;
-        opacity: 0.8;
+        background: Theme.hairline;
     }
 }
 
@@ -283,7 +318,7 @@ export component Back inherits Rectangle {
     in property <string> text;
     callback clicked;
 
-    height: 30px;
+    height: 32px;
     accessible-role: button;
     accessible-label: root.text;
     accessible-action-default => { root.clicked(); }
@@ -297,7 +332,7 @@ export component Back inherits Rectangle {
                 height: 11px;
                 commands: "M 6 0 L 0 5.5 L 6 11";
                 stroke: ta.has-hover ? Theme.ink : Theme.muted;
-                stroke-width: 1.6px;
+                stroke-width: 1.5px;
             }
         }
         Text {

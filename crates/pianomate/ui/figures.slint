@@ -50,7 +50,7 @@ export component KeyDiagram inherits Rectangle {
             height: 100%;
             viewbox-width: self.width / 1px;
             viewbox-height: self.height / 1px;
-            stroke: Theme.brass;
+            stroke: Theme.accent;
             stroke-width: 2px;
             commands: "M 0 \{self.height / 1px} C 0 \{self.height / 1px * 0.15} \{self.width / 1px} \{self.height / 1px * 0.15} \{self.width / 1px} \{self.height / 1px}";
         }
@@ -60,7 +60,7 @@ export component KeyDiagram inherits Rectangle {
             width: 8px;
             height: 8px;
             border-radius: 4px;
-            background: Theme.brass;
+            background: Theme.accent;
         }
         Text {
             y: -4px;
@@ -69,7 +69,7 @@ export component KeyDiagram inherits Rectangle {
             text: a.label;
             font-size: 12px;
             font-weight: 600;
-            color: Theme.brass;
+            color: Theme.accent;
         }
     }
 
@@ -82,8 +82,8 @@ export component KeyDiagram inherits Rectangle {
         height: root.key-h;
         border-radius: 5px;
         border-width: 1px;
-        border-color: #00000040;
-        background: k.found ? #a8d5bc : !k.marked ? #fcfaf4 : k.hand == 2 ? #b9d6ea : #f0d79a;
+        border-color: Theme.key-edge;
+        background: k.found ? Theme.found : !k.marked ? Theme.key-white : k.hand == 2 ? Theme.lh : Theme.rh;
         animate background { duration: 200ms; }
         if k.middle: Text {
             y: parent.height + 6px;
@@ -92,8 +92,8 @@ export component KeyDiagram inherits Rectangle {
             horizontal-alignment: center;
             text: "▲ Middle C";
             font-size: 11px;
-            font-weight: 700;
-            color: Theme.brass;
+            font-weight: 600;
+            color: Theme.accent;
         }
         if k.label != "": Text {
             y: parent.height - 30px;
@@ -101,8 +101,8 @@ export component KeyDiagram inherits Rectangle {
             horizontal-alignment: center;
             text: k.label;
             font-size: min(15px, root.ww * 0.5);
-            font-weight: 700;
-            color: #1c1a17;
+            font-weight: 600;
+            color: Theme.key-text;
         }
     }
     for k in root.keys: Rectangle {
@@ -112,7 +112,7 @@ export component KeyDiagram inherits Rectangle {
         width: root.ww * 0.62;
         height: root.key-h * 0.6;
         border-radius: 3px;
-        background: k.found ? #2f7d55 : !k.marked ? #1c1a17 : k.hand == 2 ? #2f6f8f : #a8731a;
+        background: k.found ? Theme.found-deep : !k.marked ? Theme.key-black : k.hand == 2 ? Theme.lh-deep : Theme.rh-deep;
         animate background { duration: 200ms; }
         if k.label != "": Text {
             y: parent.height - 22px;
@@ -120,8 +120,8 @@ export component KeyDiagram inherits Rectangle {
             horizontal-alignment: center;
             text: k.label;
             font-size: min(12px, root.ww * 0.42);
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 600;
+            color: Theme.picture-ink;
         }
     }
 }
@@ -159,13 +159,13 @@ component Hand inherits Rectangle {
         width: 26px;
         height: 26px;
         border-radius: 13px;
-        background: self.on ? Theme.brass : Theme.ink;
+        background: self.on ? Theme.accent : Theme.ink;
         animate background { duration: 200ms; }
         Text {
             text: i + 1;
             font-size: 14px;
-            font-weight: 700;
-            color: parent.on ? #ffffff : Theme.paper;
+            font-weight: 600;
+            color: parent.on ? Theme.on-accent : Theme.on-ink;
         }
     }
     Text {
@@ -219,7 +219,7 @@ export component Posture inherits Rectangle {
         width: 34 * root.u;
         height: 8 * root.u;
         border-radius: 2px;
-        background: #fcfaf4;
+        background: Theme.key-white;
         border-width: 1px;
         border-color: Theme.ink;
     }
@@ -238,7 +238,7 @@ export component Posture inherits Rectangle {
         y: 160 * root.u;
         width: 56 * root.u;
         height: 12 * root.u;
-        background: Theme.brass;
+        background: Theme.accent;
     }
     // Pianist: limbs as thick strokes, head as a circle
     Path {
@@ -264,7 +264,7 @@ export component Posture inherits Rectangle {
         height: 100%;
         viewbox-width: 420;
         viewbox-height: 262;
-        stroke: Theme.brass;
+        stroke: Theme.accent;
         stroke-width: 1.5px;
         commands: "M 170 98 L 180 98 M 190 98 L 200 98 M 210 98 L 220 98 M 230 98 L 240 98 M 250 98 L 260 98 M 270 98 L 280 98";
     }
@@ -274,7 +274,7 @@ export component Posture inherits Rectangle {
         text: "forearms level";
         font-size: 13px;
         font-weight: 600;
-        color: Theme.brass;
+        color: Theme.accent;
     }
     Text {
         x: 96 * root.u;
@@ -282,7 +282,7 @@ export component Posture inherits Rectangle {
         text: "front half";
         font-size: 13px;
         font-weight: 600;
-        color: Theme.brass;
+        color: Theme.accent;
     }
     Text {
         x: 236 * root.u;
@@ -290,7 +290,7 @@ export component Posture inherits Rectangle {
         text: "feet flat";
         font-size: 13px;
         font-weight: 600;
-        color: Theme.brass;
+        color: Theme.accent;
     }
 }
 
@@ -311,14 +311,14 @@ export component NoteValues inherits VerticalLayout {
             alignment: center;
             Text {
                 text: row.name;
-                font-family: Theme.serif;
-                font-size: 19px;
+                font-size: 16px;
+                font-weight: 500;
                 color: Theme.ink;
             }
             Text {
                 text: row.beats;
                 font-size: 12px;
-                color: Theme.brass;
+                color: Theme.accent;
                 font-weight: 600;
             }
         }
@@ -330,7 +330,7 @@ export component NoteValues inherits VerticalLayout {
                 height: parent.height - 6px;
                 y: 3px;
                 border-radius: 6px;
-                background: Math.mod(i, 2) == 0 ? Theme.paper-deep : Theme.brass-soft;
+                background: Math.mod(i, 2) == 0 ? Theme.paper-deep : Theme.accent-soft;
                 Text {
                     // Bravura's ascent is 2.012 em; place the baseline low in the cell.
                     y: parent.height * row.base - 2.012 * self.font-size;
@@ -374,7 +374,7 @@ export component Dynamics inherits HorizontalLayout {
                     width: 8px;
                     height: (8 + 9 * Math.mod(b * 5, 7)) * (i + 1) * 0.36px + 6px;
                     border-radius: 3px;
-                    background: i == 2 ? Theme.brass : i == 1 ? Theme.muted : Theme.faint;
+                    background: i == 2 ? Theme.accent : i == 1 ? Theme.muted : Theme.faint;
                 }
             }
         }
@@ -406,14 +406,14 @@ export component Pulse inherits VerticalLayout {
                 width: parent.width * self.grow;
                 height: self.width;
                 border-radius: self.width / 2;
-                background: parent.now ? Theme.brass : Theme.paper-deep;
+                background: parent.now ? Theme.accent : Theme.paper-deep;
                 border-width: i == 0 ? 2px : 0;
-                border-color: Theme.brass;
+                border-color: Theme.accent;
                 Text {
                     text: i + 1;
-                    font-family: Theme.serif;
-                    font-size: 24px;
-                    color: root.beat == i ? #ffffff : Theme.muted;
+                    font-size: 22px;
+                    font-weight: 500;
+                    color: root.beat == i ? Theme.on-accent : Theme.muted;
                 }
             }
         }
@@ -454,7 +454,7 @@ export component ListenArt inherits VerticalLayout {
                 height: 100px;
                 viewbox-width: 80;
                 viewbox-height: 100;
-                stroke: Theme.brass;
+                stroke: Theme.accent;
                 stroke-width: 3px;
                 opacity: 1 - self.wave;
                 commands: "M \{8 + self.wave * 50} \{50 - 12 - self.wave * 34} Q \{20 + self.wave * 62} 50 \{8 + self.wave * 50} \{50 + 12 + self.wave * 34}";

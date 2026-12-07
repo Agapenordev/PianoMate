@@ -1,6 +1,6 @@
 // The main shell: sidebar, the pages it switches between, and the goal picker.
 import { Theme } from "theme.slint";
-import { Btn, Link, ProgressBar, Picture, Check, Card as Surface, CheckBox, Toggle, Chip, Page, PageTitle, SectionHead, Back } from "widgets.slint";
+import { Btn, Link, ProgressBar, KeyProgress, Picture, Check, Card as Surface, CheckBox, Toggle, Chip, Page, PageTitle, SectionHead, Back } from "widgets.slint";
 
 export struct Card {
     number: string,
@@ -67,37 +67,28 @@ export struct Stat {
     label: string,
 }
 
-// A stage's picture when it has no painting: its music symbol on a lacquer tile.
+// A stage's picture when it has no painting: its music symbol engraved on a plain tile.
 export component Art inherits Rectangle {
     in property <image> source;
     in property <string> emblem;
+    in property <bool> lit; // the stage you are on
 
     border-radius: 10px;
     clip: true;
-    background: @linear-gradient(145deg, #2b2620 0%, #171513 100%);
+    background: Theme.paper-deep;
     if root.emblem == "": Picture {
         width: 100%;
         height: 100%;
         border-radius: 0;
         source: root.source;
     }
-    if root.emblem != "": Rectangle {
-        Rectangle {
-            x: parent.width * 0.55;
-            y: -parent.height * 0.3;
-            width: parent.width;
-            height: parent.width;
-            border-radius: self.width / 2;
-            background: #d6a04a22;
-        }
-        Text {
-            x: (parent.width - self.width) / 2;
-            y: parent.height * 0.7 - 2.012 * self.font-size;
-            font-family: "Bravura";
-            font-size: min(parent.width, parent.height) * 0.62;
-            text: root.emblem;
-            color: #e8c06a;
-        }
+    if root.emblem != "": Text {
+        x: (parent.width - self.width) / 2;
+        y: parent.height * 0.7 - 2.012 * self.font-size;
+        font-family: "Bravura";
+        font-size: min(parent.width, parent.height) * 0.56;
+        text: root.emblem;
+        color: root.lit ? Theme.accent : Theme.ink;
     }
 }
 
@@ -107,10 +98,12 @@ component NavItem inherits Rectangle {
     in property <bool> active;
     callback clicked;
 
-    height: 40px;
-    border-radius: 7px;
-    background: root.active ? Theme.night-raised : ta.has-hover ? #1f1c19 : transparent;
-    animate background { duration: 120ms; }
+    height: 36px;
+    border-radius: 8px;
+    border-width: root.active ? 1px : 0;
+    border-color: Theme.hairline;
+    background: root.active ? Theme.paper-deep : ta.has-hover ? Theme.ivory : transparent;
+    animate background { duration: 140ms; }
 
     accessible-role: button;
     accessible-label: root.label;
@@ -120,17 +113,9 @@ component NavItem inherits Rectangle {
         mouse-cursor: pointer;
         clicked => { root.clicked(); }
     }
-    if root.active: Rectangle {
-        x: 0;
-        y: 9px;
-        width: 3px;
-        height: parent.height - 18px;
-        border-radius: 1.5px;
-        background: #d6a04a;
-    }
     HorizontalLayout {
-        padding-left: 14px;
-        spacing: 12px;
+        padding-left: 12px;
+        spacing: 10px;
         VerticalLayout {
             alignment: center;
             Path {
@@ -139,15 +124,15 @@ component NavItem inherits Rectangle {
                 viewbox-width: 20;
                 viewbox-height: 20;
                 commands: root.icon;
-                stroke: root.active ? Theme.night-text : Theme.night-muted;
+                stroke: root.active ? Theme.ink : Theme.muted;
                 stroke-width: 1.5px;
             }
         }
         Text {
             text: root.label;
             font-size: 14px;
-            font-weight: root.active ? 600 : 400;
-            color: root.active ? Theme.night-text : Theme.night-muted;
+            font-weight: 500;
+            color: root.active ? Theme.ink : Theme.muted;
             vertical-alignment: center;
         }
     }
@@ -163,38 +148,46 @@ export component Sidebar inherits Rectangle {
     in property <string> device;
     callback navigate(page: int);
 
-    width: 236px;
+    width: 248px;
     background: Theme.night;
 
+    Rectangle {
+        x: parent.width - 1px;
+        width: 1px;
+        background: Theme.hairline;
+    }
     VerticalLayout {
         padding: 16px;
-        padding-top: 26px;
-        spacing: 4px;
+        padding-top: 24px;
+        spacing: 2px;
         HorizontalLayout {
-            padding-left: 10px;
+            padding-left: 12px;
             padding-bottom: 24px;
             spacing: 10px;
             // A tiny keyboard as the mark
-            Rectangle {
-                width: 26px;
-                height: 22px;
-                y: 6px;
-                border-radius: 4px;
-                background: #efe9dc;
-                clip: true;
-                for i in 3: Rectangle {
-                    x: (i * 8 + 5) * 1px;
-                    y: 0;
-                    width: 4px;
-                    height: 13px;
-                    background: #171513;
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 22px;
+                    height: 18px;
+                    border-radius: 4px;
+                    background: Theme.ink;
+                    clip: true;
+                    for i in 3: Rectangle {
+                        x: (i * 7 + 4) * 1px;
+                        y: 0;
+                        width: 3px;
+                        height: 11px;
+                        background: Theme.night;
+                    }
                 }
             }
             Text {
                 text: "PianoMate";
-                font-family: Theme.serif;
-                font-size: 27px;
-                color: Theme.night-text;
+                font-size: 18px;
+                font-weight: 600;
+                color: Theme.ink;
+                vertical-alignment: center;
             }
         }
         NavItem {
@@ -229,67 +222,64 @@ export component Sidebar inherits Rectangle {
         }
         Rectangle { vertical-stretch: 1; }
 
-        Rectangle {
+        VerticalLayout {
             vertical-stretch: 0;
-            border-radius: 10px;
-            background: Theme.night-raised;
-            VerticalLayout {
-                padding: 14px;
-                spacing: 7px;
-                HorizontalLayout {
-                    Text {
-                        text: "Your goal";
-                        font-size: 11px;
-                        color: Theme.night-muted;
-                    }
-                    Text {
-                        text: root.streak;
-                        font-size: 11px;
-                        font-weight: 600;
-                        color: #d6a04a;
-                        horizontal-alignment: right;
-                    }
+            padding: 12px;
+            spacing: 8px;
+            HorizontalLayout {
+                Text {
+                    text: "Your goal";
+                    font-size: 12px;
+                    color: Theme.muted;
                 }
                 Text {
-                    text: root.goal-title;
-                    font-family: Theme.serif;
-                    font-size: 18px;
-                    color: Theme.night-text;
-                    wrap: word-wrap;
-                }
-                ProgressBar {
-                    value: root.progress;
-                    track: Theme.night-line;
-                    fill: #d6a04a;
-                    height: 4px;
-                }
-                Text {
-                    text: root.progress-text;
-                    font-size: 11px;
-                    color: Theme.night-muted;
+                    text: root.streak;
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: Theme.accent;
+                    horizontal-alignment: right;
                 }
             }
+            Text {
+                text: root.goal-title;
+                font-size: 14px;
+                font-weight: 500;
+                color: Theme.ink;
+                wrap: word-wrap;
+            }
+            ProgressBar {
+                value: root.progress;
+            }
+            Text {
+                text: root.progress-text;
+                font-size: 12px;
+                color: Theme.muted;
+            }
+        }
+        Rectangle {
+            vertical-stretch: 0;
+            height: 1px;
+            background: Theme.hairline;
         }
         HorizontalLayout {
             vertical-stretch: 0;
-            padding: 10px;
-            padding-top: 14px;
-            padding-bottom: 2px;
-            spacing: 9px;
+            padding: 12px;
+            padding-bottom: 0;
+            spacing: 8px;
             VerticalLayout {
-                padding-top: 4px;
+                padding-top: 5px;
                 alignment: start;
                 Rectangle {
-                    width: 7px;
-                    height: 7px;
-                    border-radius: 3.5px;
-                    background: root.midi-connected ? #4fae7d : #6b6458;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 4px;
+                    background: root.midi-connected ? Theme.good : Theme.faint;
                 }
             }
             Text {
                 text: root.device;
-                font-size: 11px;
-                color: Theme.night-muted;
+                font-size: 12px;
+                color: Theme.muted;
                 wrap: word-wrap;
             }
         }
@@ -300,10 +290,10 @@ export component LessonRow inherits Rectangle {
     in property <Card> card;
     callback clicked;
 
-    height: 84px;
-    border-radius: 8px;
+    height: 76px;
+    border-radius: 12px;
     background: ta.has-hover ? Theme.paper-deep : transparent;
-    animate background { duration: 120ms; }
+    animate background { duration: 140ms; }
 
     accessible-role: button;
     accessible-label: card.title;
@@ -316,28 +306,29 @@ export component LessonRow inherits Rectangle {
     HorizontalLayout {
         padding-left: 12px;
         padding-right: 16px;
-        spacing: 18px;
+        spacing: 16px;
         if card.number != "": VerticalLayout {
             alignment: center;
+            // A key-cap with the lesson number
             Rectangle {
-                width: 38px;
-                height: 38px;
-                border-radius: 19px;
-                border-width: card.done ? 0 : 1.5px;
-                border-color: Theme.brass;
-                background: card.done ? Theme.good : transparent;
+                width: 36px;
+                height: 40px;
+                border-radius: 8px;
+                border-width: card.done ? 0 : 1px;
+                border-color: Theme.hairline;
+                background: card.done ? Theme.good-soft : Theme.ivory;
                 if card.done: Check {
                     x: (parent.width - self.width) / 2;
                     y: (parent.height - self.height) / 2;
-                    color: #ffffff;
+                    color: Theme.good;
                 }
                 if !card.done: Text {
                     width: 100%;
                     height: 100%;
                     text: card.number;
-                    font-size: 13px;
-                    font-weight: 600;
-                    color: Theme.brass;
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: Theme.muted;
                     horizontal-alignment: center;
                     vertical-alignment: center;
                 }
@@ -346,18 +337,17 @@ export component LessonRow inherits Rectangle {
         VerticalLayout {
             horizontal-stretch: 1;
             alignment: center;
-            spacing: 3px;
+            spacing: 4px;
             Text {
                 text: card.title;
-                font-family: Theme.serif;
-                font-size: 21px;
-                font-weight: 600;
+                font-size: 16px;
+                font-weight: 500;
                 color: Theme.ink;
                 overflow: elide;
             }
             Text {
                 text: card.summary;
-                font-size: 14px;
+                font-size: 13px;
                 color: Theme.muted;
                 overflow: elide;
             }
@@ -366,38 +356,16 @@ export component LessonRow inherits Rectangle {
             horizontal-stretch: 0;
             text: (card.stars >= 1 ? "★" : "☆") + (card.stars >= 2 ? "★" : "☆") + (card.stars >= 3 ? "★" : "☆");
             font-size: 16px;
-            color: Theme.brass;
+            color: Theme.accent;
             vertical-alignment: center;
         }
         Text {
             horizontal-stretch: 0;
             text: card.done ? "Play again" : "Start";
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: card.done ? Theme.muted : Theme.ink;
             vertical-alignment: center;
-        }
-    }
-}
-
-component StatTile inherits Surface {
-    in property <Stat> stat;
-
-    height: 88px;
-    VerticalLayout {
-        padding-left: 18px;
-        alignment: center;
-        spacing: 2px;
-        Text {
-            text: root.stat.value;
-            font-family: Theme.serif;
-            font-size: 32px;
-            color: Theme.ink;
-        }
-        Text {
-            text: root.stat.label;
-            font-size: 12px;
-            color: Theme.muted;
         }
     }
 }
@@ -409,7 +377,7 @@ component RoadDot inherits Rectangle {
     in property <bool> last;
     callback clicked;
 
-    height: 34px;
+    height: 32px;
     horizontal-stretch: 1;
     Rectangle {
         x: root.first ? parent.width / 2 : 0;
@@ -423,43 +391,43 @@ component RoadDot inherits Rectangle {
         y: (parent.height - self.height) / 2;
         width: parent.width / 2;
         height: 2px;
-        background: Theme.ink;
+        background: Theme.muted;
     }
     if stage.state != 0 && !root.first: Rectangle {
         x: 0;
         y: (parent.height - self.height) / 2;
         width: parent.width / 2;
         height: 2px;
-        background: Theme.ink;
+        background: Theme.muted;
     }
     Rectangle {
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
-        width: stage.state == 1 ? 30px : 24px;
+        width: stage.state == 1 ? 28px : 24px;
         height: self.width;
         border-radius: self.width / 2;
-        border-width: stage.state == 0 ? 1.5px : 0;
-        border-color: Theme.faint;
-        background: stage.state == 2 ? Theme.ink : stage.state == 1 ? Theme.brass : Theme.paper;
+        border-width: stage.state == 0 ? 1px : 0;
+        border-color: ta.has-hover ? Theme.ink : Theme.faint;
+        background: stage.state == 2 ? Theme.ink : stage.state == 1 ? Theme.accent : Theme.paper;
         if stage.state == 2: Check {
             x: (parent.width - self.width) / 2;
             y: (parent.height - self.height) / 2;
             width: 11px;
             height: 8px;
-            color: Theme.paper;
+            color: Theme.on-ink;
         }
         if stage.state != 2: Text {
             width: 100%;
             height: 100%;
             text: stage.number;
             font-size: 11px;
-            font-weight: 600;
-            color: stage.state == 1 ? #ffffff : Theme.muted;
+            font-weight: 500;
+            color: stage.state == 1 ? Theme.on-accent : Theme.muted;
             horizontal-alignment: center;
             vertical-alignment: center;
         }
     }
-    TouchArea {
+    ta := TouchArea {
         mouse-cursor: pointer;
         clicked => { root.clicked(); }
     }
@@ -467,12 +435,12 @@ component RoadDot inherits Rectangle {
 
 component PlanRow inherits Rectangle {
     in property <PlanItem> item;
-    in property <bool> last;
     callback clicked;
 
-    height: 64px;
-    border-radius: 8px;
+    height: 56px;
+    border-radius: 10px;
     background: ta.has-hover ? Theme.paper-deep : transparent;
+    animate background { duration: 140ms; }
     accessible-role: button;
     accessible-label: item.title;
     accessible-action-default => { root.clicked(); }
@@ -481,24 +449,24 @@ component PlanRow inherits Rectangle {
         clicked => { root.clicked(); }
     }
     HorizontalLayout {
-        padding-left: 10px;
+        padding-left: 12px;
         padding-right: 12px;
-        spacing: 14px;
+        spacing: 12px;
         VerticalLayout {
             alignment: center;
             Rectangle {
-                width: 26px;
-                height: 26px;
-                border-radius: 13px;
+                width: 20px;
+                height: 20px;
+                border-radius: 10px;
                 border-width: item.done ? 0 : 1.5px;
                 border-color: Theme.faint;
                 background: item.done ? Theme.good : transparent;
                 if item.done: Check {
                     x: (parent.width - self.width) / 2;
                     y: (parent.height - self.height) / 2;
-                    width: 12px;
-                    height: 9px;
-                    color: #ffffff;
+                    width: 10px;
+                    height: 8px;
+                    color: Theme.on-ink;
                 }
             }
         }
@@ -508,22 +476,32 @@ component PlanRow inherits Rectangle {
             Text {
                 text: item.title;
                 font-size: 14px;
-                font-weight: 600;
+                font-weight: 500;
                 color: item.done ? Theme.muted : Theme.ink;
                 overflow: elide;
             }
             Text {
                 text: item.detail;
-                font-size: 12px;
+                font-size: 13px;
                 color: Theme.muted;
                 overflow: elide;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 0;
+            alignment: center;
+            Path {
+                width: 6px;
+                height: 11px;
+                commands: "M 0 0 L 6 5.5 L 0 11";
+                stroke: ta.has-hover ? Theme.ink : Theme.faint;
+                stroke-width: 1.5px;
             }
         }
     }
 }
 
 export component Today inherits Page {
-    in property <string> greeting;
     in property <GoalCard> goal;
     in property <float> progress;
     in property <string> progress-text;
@@ -540,121 +518,134 @@ export component Today inherits Page {
     callback open-stage(index: int);
     callback see-road;
 
-    column: 900px;
     PageTitle {
-        kicker: root.greeting;
         title: "Today";
     }
 
-    // Goal banner
+    // The next lesson over the goal's painting: the one bright thing on the page.
     Rectangle {
-        height: 200px;
-        border-radius: 14px;
+        height: 320px;
+        border-radius: 20px;
         clip: true;
-        background: Theme.night;
+        background: Theme.picture;
         Image {
             width: 100%;
             height: 100%;
             source: root.goal.image;
             image-fit: cover;
         }
+        // A neutral scrim so the text reads on any painting.
         Rectangle {
-            background: @linear-gradient(90deg, #171513f5 0%, #171513d0 45%, #17151320 100%);
+            background: @linear-gradient(90deg, Theme.picture.transparentize(5%) 0%, Theme.picture.transparentize(20%) 45%, Theme.picture.transparentize(94%) 100%);
         }
         VerticalLayout {
-            padding: 26px;
+            padding: 32px;
             alignment: space-between;
             VerticalLayout {
-                spacing: 6px;
+                spacing: 8px;
                 Text {
-                    text: "Your goal";
-                    font-size: 12px;
-                    color: #d3c9b5;
+                    text: root.next-up.kicker;
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: Theme.picture-accent;
+                    overflow: elide;
                 }
                 Text {
-                    width: min(470px, parent.width);
-                    text: root.goal.title;
+                    width: min(520px, parent.width);
+                    text: root.next-up.title;
                     font-family: Theme.serif;
-                    font-size: 30px;
-                    color: #ffffff;
+                    font-size: 44px;
+                    color: Theme.picture-ink;
+                    wrap: word-wrap;
+                }
+                Text {
+                    width: min(480px, parent.width);
+                    text: root.next-up.source;
+                    font-size: 15px;
+                    color: Theme.picture-muted;
                     wrap: word-wrap;
                 }
             }
-            VerticalLayout {
-                spacing: 8px;
-                ProgressBar {
-                    width: min(320px, parent.width);
-                    value: root.progress;
-                    track: #ffffff38;
-                    fill: #e0a63f;
+            HorizontalLayout {
+                alignment: start;
+                spacing: 24px;
+                if root.next-up.action != "": Rectangle {
+                    width: start-label.preferred-width + 48px;
+                    height: 44px;
+                    border-radius: 10px;
+                    background: start.pressed ? Theme.picture-ink.darker(10%) : start.has-hover ? Theme.picture-ink.brighter(5%) : Theme.picture-ink;
+                    animate background { duration: 140ms; }
+                    accessible-role: button;
+                    accessible-label: root.next-up.action;
+                    accessible-action-default => { root.continue(); }
+                    start-label := Text {
+                        text: root.next-up.action;
+                        font-size: 15px;
+                        font-weight: 500;
+                        color: Theme.picture;
+                    }
+                    start := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.continue(); }
+                    }
                 }
-                Text {
-                    text: root.progress-text;
-                    font-size: 12px;
-                    color: #e2dacb;
+                VerticalLayout {
+                    width: 440px;
+                    alignment: center;
+                    spacing: 8px;
+                    Text {
+                        text: root.goal.title;
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: Theme.picture-ink;
+                        overflow: elide;
+                    }
+                    ProgressBar {
+                        width: 240px;
+                        value: root.progress;
+                        track: Theme.picture-ink.transparentize(80%);
+                        fill: Theme.picture-accent;
+                    }
+                    Text {
+                        text: root.progress-text;
+                        font-size: 12px;
+                        color: Theme.picture-muted;
+                        overflow: elide;
+                    }
                 }
             }
         }
     }
     Rectangle { height: 16px; }
 
-    // Up next
+    // Figures in one strip, not three boxes.
     Surface {
-        height: 128px;
-        border-color: Theme.brass;
+        height: 88px;
         HorizontalLayout {
-            padding: 14px;
-            padding-right: 22px;
-            spacing: 18px;
-            Art {
-                width: 92px;
-                source: root.next-up.image;
-                emblem: root.next-up.emblem;
-            }
-            VerticalLayout {
+            for stat[i] in root.stats: HorizontalLayout {
                 horizontal-stretch: 1;
-                alignment: center;
-                spacing: 3px;
-                Text {
-                    text: root.next-up.kicker;
-                    font-size: 12px;
-                    color: Theme.brass;
-                    font-weight: 600;
-                    overflow: elide;
+                if i > 0: Rectangle {
+                    width: 1px;
+                    background: Theme.hairline;
                 }
-                Text {
-                    text: root.next-up.title;
-                    font-family: Theme.serif;
-                    font-size: 26px;
-                    font-weight: 600;
-                    color: Theme.ink;
-                    overflow: elide;
-                }
-                Text {
-                    text: root.next-up.source;
-                    font-family: Theme.serif;
-                    font-italic: true;
-                    font-size: 15px;
-                    color: Theme.muted;
-                    overflow: elide;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    padding-left: 24px;
+                    alignment: center;
+                    spacing: 4px;
+                    Text {
+                        text: stat.value;
+                        font-size: 28px;
+                        font-weight: 500;
+                        color: Theme.ink;
+                    }
+                    Text {
+                        text: stat.label;
+                        font-size: 13px;
+                        color: Theme.muted;
+                    }
                 }
             }
-            if root.next-up.action != "": VerticalLayout {
-                horizontal-stretch: 0;
-                alignment: center;
-                Btn {
-                    text: root.next-up.action;
-                    clicked => { root.continue(); }
-                }
-            }
-        }
-    }
-    Rectangle { height: 16px; }
-
-    HorizontalLayout {
-        spacing: 16px;
-        for stat in root.stats: StatTile {
-            stat: stat;
         }
     }
     Rectangle { height: 16px; }
@@ -665,16 +656,16 @@ export component Today inherits Page {
         Surface {
             horizontal-stretch: 3;
             VerticalLayout {
-                padding: 18px;
-                padding-bottom: 10px;
-                spacing: 4px;
+                padding: 12px;
+                padding-top: 20px;
+                spacing: 2px;
                 HorizontalLayout {
-                    padding-left: 10px;
-                    padding-bottom: 6px;
+                    padding-left: 12px;
+                    padding-bottom: 8px;
                     Text {
                         text: "Today's practice";
-                        font-family: Theme.serif;
-                        font-size: 21px;
+                        font-size: 15px;
+                        font-weight: 600;
                         color: Theme.ink;
                     }
                 }
@@ -688,27 +679,27 @@ export component Today inherits Page {
         Surface {
             horizontal-stretch: 2;
             VerticalLayout {
-                padding: 18px;
-                padding-left: 22px;
+                padding: 24px;
+                padding-top: 20px;
                 spacing: 4px;
                 Text {
                     text: "This week";
-                    font-family: Theme.serif;
-                    font-size: 21px;
+                    font-size: 15px;
+                    font-weight: 600;
                     color: Theme.ink;
                 }
                 Text {
                     text: root.week-total;
-                    font-size: 12px;
+                    font-size: 13px;
                     color: Theme.muted;
                 }
-                Rectangle { height: 8px; }
+                Rectangle { height: 16px; }
                 HorizontalLayout {
                     vertical-stretch: 1;
-                    min-height: 150px;
+                    min-height: 140px;
                     spacing: 8px;
                     for day in root.week: VerticalLayout {
-                        spacing: 6px;
+                        spacing: 8px;
                         Text {
                             text: day.minutes > 0 ? day.minutes : "";
                             font-size: 11px;
@@ -722,14 +713,14 @@ export component Today inherits Page {
                                 y: parent.height - self.height;
                                 height: max(4px, parent.height * self.share);
                                 border-radius: 4px;
-                                background: day.today ? Theme.brass : day.minutes > 0 ? Theme.ink : Theme.hairline;
+                                background: day.today ? Theme.accent : day.minutes > 0 ? Theme.muted : Theme.paper-deep;
                                 animate height { duration: 300ms; easing: ease-out; }
                             }
                         }
                         Text {
                             text: day.label;
-                            font-size: 11px;
-                            font-weight: day.today ? 700 : 400;
+                            font-size: 12px;
+                            font-weight: day.today ? 600 : 400;
                             color: day.today ? Theme.ink : Theme.muted;
                             horizontal-alignment: center;
                         }
@@ -738,14 +729,14 @@ export component Today inherits Page {
             }
         }
     }
-    Rectangle { height: 30px; }
+    Rectangle { height: 40px; }
 
     // The current part of the road
     HorizontalLayout {
         padding-bottom: 12px;
         Text {
             text: root.road-title;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 600;
             color: Theme.ink;
         }
@@ -762,7 +753,7 @@ export component Today inherits Page {
             clicked => { root.open-stage(i); }
         }
     }
-    Rectangle { height: 10px; }
+    Rectangle { height: 12px; }
     Text {
         text: root.road-line;
         font-size: 13px;
@@ -777,15 +768,15 @@ component StageRow inherits Rectangle {
     in property <bool> last;
     callback clicked;
 
-    height: stage.part-start ? 196px : 140px;
-    property <length> top: stage.part-start ? 56px : 0;
+    height: stage.part-start ? 188px : 128px;
+    property <length> top: stage.part-start ? 60px : 0;
 
     if stage.part-start: Text {
         x: 0;
-        y: root.first ? 4px : 18px;
+        y: root.first ? 4px : 20px;
         text: stage.part;
         font-family: Theme.serif;
-        font-size: 24px;
+        font-size: 28px;
         color: Theme.ink;
     }
 
@@ -795,17 +786,17 @@ component StageRow inherits Rectangle {
         y: root.first || stage.part-start ? root.top + 28px : 0;
         width: 2px;
         height: root.last ? root.top + 28px - self.y : parent.height - self.y;
-        background: stage.state == 2 ? Theme.ink : Theme.hairline;
+        background: stage.state == 2 ? Theme.muted : Theme.hairline;
     }
     Rectangle {
         x: 16px - self.width / 2;
         y: root.top + 28px - self.height / 2;
-        width: stage.state == 1 ? 22px : 16px;
+        width: stage.state == 1 ? 16px : 12px;
         height: self.width;
         border-radius: self.width / 2;
         border-width: stage.state == 0 ? 1.5px : 0;
         border-color: Theme.faint;
-        background: stage.state == 2 ? Theme.ink : stage.state == 1 ? Theme.brass : Theme.paper;
+        background: stage.state == 2 ? Theme.muted : stage.state == 1 ? Theme.accent : Theme.paper;
     }
 
     Surface {
@@ -814,8 +805,7 @@ component StageRow inherits Rectangle {
         width: parent.width - 48px;
         height: parent.height - root.top - 12px;
         hover: ta.has-hover;
-        border-width: stage.state == 1 ? 1.5px : 1px;
-        border-color: stage.state == 1 ? Theme.brass : ta.has-hover ? Theme.faint : Theme.hairline;
+        border-color: stage.state == 1 ? Theme.accent : ta.has-hover ? Theme.faint : Theme.hairline;
 
         accessible-role: button;
         accessible-label: stage.title;
@@ -827,25 +817,26 @@ component StageRow inherits Rectangle {
         }
         HorizontalLayout {
             padding: 12px;
-            padding-right: 20px;
-            spacing: 18px;
+            padding-right: 24px;
+            spacing: 20px;
             Art {
-                width: 96px;
+                width: 92px;
                 source: stage.image;
                 emblem: stage.emblem;
-                opacity: stage.total == 0 ? 0.55 : 1;
+                lit: stage.state == 1;
+                opacity: stage.total == 0 ? 0.5 : 1;
             }
             VerticalLayout {
                 alignment: center;
-                spacing: 3px;
+                spacing: 4px;
                 HorizontalLayout {
                     alignment: start;
-                    spacing: 10px;
+                    spacing: 8px;
                     Text {
                         text: "Stage \{stage.number}";
                         font-size: 12px;
-                        font-weight: 600;
-                        color: stage.state == 1 ? Theme.brass : Theme.muted;
+                        font-weight: 500;
+                        color: stage.state == 1 ? Theme.accent : Theme.muted;
                     }
                     Text {
                         text: stage.total == 0 ? "In preparation" : stage.state == 2 ? "Complete" : stage.state == 1 ? "You are here" : "";
@@ -855,29 +846,28 @@ component StageRow inherits Rectangle {
                 }
                 Text {
                     text: stage.title;
-                    font-family: Theme.serif;
-                    font-size: 22px;
-                    font-weight: 600;
+                    font-size: 18px;
+                    font-weight: 500;
                     color: Theme.ink;
                     overflow: elide;
                 }
                 Text {
                     text: stage.source != "" && stage.total > 0 ? stage.source : stage.blurb;
-                    font-family: Theme.serif;
-                    font-italic: stage.source != "" && stage.total > 0;
-                    font-size: 14px;
+                    font-size: 13px;
                     color: Theme.muted;
                     overflow: elide;
                 }
                 if stage.total > 0: HorizontalLayout {
                     padding-top: 4px;
                     spacing: 12px;
+                    alignment: start;
                     VerticalLayout {
                         alignment: center;
-                        ProgressBar {
-                            width: 160px;
-                            value: stage.done / stage.total;
-                            fill: stage.state == 2 ? Theme.good : Theme.brass;
+                        KeyProgress {
+                            count: stage.total;
+                            done: stage.done;
+                            current: stage.state == 1 ? stage.done : -1;
+                            key-width: 14px;
                         }
                     }
                     Text {
@@ -920,34 +910,33 @@ export component StagePage inherits Page {
         text: "My road";
         clicked => { root.back(); }
     }
-    Rectangle { height: 14px; }
+    Rectangle { height: 16px; }
     HorizontalLayout {
-        spacing: 26px;
+        spacing: 32px;
         VerticalLayout {
             alignment: start;
             Art {
-                width: 170px;
-                height: 196px;
+                width: 176px;
+                height: 200px;
+                border-radius: 16px;
                 source: stage.image;
                 emblem: stage.emblem;
-                drop-shadow-blur: 14px;
-                drop-shadow-color: #00000030;
-                drop-shadow-offset-y: 4px;
+                lit: stage.state == 1;
             }
         }
         VerticalLayout {
-            alignment: start;
+            alignment: center;
             spacing: 8px;
             Text {
                 text: root.position;
-                font-size: 12px;
-                font-weight: 600;
-                color: Theme.brass;
+                font-size: 13px;
+                font-weight: 500;
+                color: Theme.accent;
             }
             Text {
                 text: stage.title;
                 font-family: Theme.serif;
-                font-size: 36px;
+                font-size: 44px;
                 color: Theme.ink;
                 wrap: word-wrap;
             }
@@ -959,46 +948,47 @@ export component StagePage inherits Page {
             }
             if stage.source != "": Text {
                 text: "Drawn from \{stage.source}";
-                font-family: Theme.serif;
-                font-italic: true;
-                font-size: 16px;
+                font-size: 14px;
                 color: Theme.ink;
                 wrap: word-wrap;
             }
             if stage.total > 0: HorizontalLayout {
-                padding-top: 6px;
+                padding-top: 8px;
                 spacing: 12px;
+                alignment: start;
                 VerticalLayout {
                     alignment: center;
-                    ProgressBar {
-                        width: 200px;
-                        value: stage.done / stage.total;
-                        fill: stage.state == 2 ? Theme.good : Theme.brass;
+                    KeyProgress {
+                        count: stage.total;
+                        done: stage.done;
+                        current: stage.state == 1 ? stage.done : -1;
+                        key-width: 20px;
                     }
                 }
                 Text {
                     text: "\{stage.done} of \{stage.total} lessons done";
-                    font-size: 12px;
+                    font-size: 13px;
                     color: Theme.muted;
+                    vertical-alignment: center;
                 }
             }
         }
     }
-    Rectangle { height: 34px; }
+    Rectangle { height: 40px; }
     if root.lessons.length > 0: SectionHead {
         title: "Lessons";
         note: "The keyboard checks every note";
     }
+    Rectangle { height: 8px; }
     for card[i] in root.lessons: LessonRow {
         card: card;
         clicked => { root.open-lesson(i); }
     }
     if stage.total == 0: VerticalLayout {
-        padding-top: 22px;
+        padding-top: 24px;
         Text {
             text: "This stage is still being written. The stages before it are ready to play now.";
-            font-family: Theme.serif;
-            font-size: 19px;
+            font-size: 16px;
             color: Theme.muted;
             wrap: word-wrap;
         }
@@ -1016,27 +1006,28 @@ component DrillCard inherits Surface {
     callback begin;
 
     VerticalLayout {
-        padding: 22px;
-        spacing: 12px;
+        padding: 24px;
+        spacing: 20px;
         HorizontalLayout {
-            spacing: 18px;
+            spacing: 16px;
             Picture {
-                width: 64px;
-                height: 64px;
+                width: 56px;
+                height: 56px;
+                border-radius: 10px;
                 source: root.art;
             }
             VerticalLayout {
                 alignment: center;
-                spacing: 3px;
+                spacing: 4px;
                 Text {
                     text: root.title;
-                    font-family: Theme.serif;
-                    font-size: 25px;
+                    font-size: 18px;
+                    font-weight: 600;
                     color: Theme.ink;
                 }
                 Text {
                     text: root.blurb;
-                    font-size: 13px;
+                    font-size: 14px;
                     color: Theme.muted;
                     wrap: word-wrap;
                 }
@@ -1052,12 +1043,14 @@ component DrillCard inherits Surface {
             }
         }
         HorizontalLayout {
-            spacing: 26px;
+            spacing: 32px;
             for stat in root.stats: VerticalLayout {
+                alignment: center;
+                spacing: 2px;
                 Text {
                     text: stat.value;
-                    font-family: Theme.serif;
-                    font-size: 26px;
+                    font-size: 22px;
+                    font-weight: 500;
                     color: Theme.ink;
                 }
                 Text {
@@ -1070,6 +1063,7 @@ component DrillCard inherits Surface {
             VerticalLayout {
                 alignment: center;
                 Btn {
+                    primary: false;
                     text: "Start a round";
                     clicked => { root.begin(); }
                 }
@@ -1132,29 +1126,31 @@ export component Practice inherits Page {
         begin => { root.start-reading(); }
     }
     if root.weak-notes.length > 0: VerticalLayout {
-        padding-top: 14px;
-        padding-left: 4px;
-        spacing: 10px;
+        padding-top: 16px;
+        spacing: 8px;
         Text {
             text: "Notes to work on";
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             color: Theme.ink;
         }
         HorizontalLayout {
             alignment: start;
-            spacing: 10px;
+            spacing: 8px;
             for note in root.weak-notes: Rectangle {
                 width: 116px;
-                height: 58px;
+                height: 56px;
                 border-radius: 10px;
-                background: Theme.brass-soft;
+                border-width: 1px;
+                border-color: Theme.hairline;
+                background: Theme.ivory;
                 VerticalLayout {
                     alignment: center;
+                    spacing: 2px;
                     Text {
                         text: note.value;
-                        font-family: Theme.serif;
-                        font-size: 20px;
+                        font-size: 18px;
+                        font-weight: 500;
                         color: Theme.ink;
                         horizontal-alignment: center;
                     }
@@ -1168,7 +1164,7 @@ export component Practice inherits Page {
             }
         }
     }
-    Rectangle { height: 18px; }
+    Rectangle { height: 16px; }
     DrillCard {
         title: "Ear training";
         blurb: "Hear two notes and name the interval between them. Ten intervals a round.";
@@ -1179,7 +1175,7 @@ export component Practice inherits Page {
         pick-level(i) => { root.pick-ear-level(i); }
         begin => { root.start-ear(); }
     }
-    Rectangle { height: 18px; }
+    Rectangle { height: 16px; }
     DrillCard {
         title: "Sight-reading";
         blurb: "Three new passages every round, never the same twice. Read ahead and keep going.";
@@ -1190,7 +1186,7 @@ export component Practice inherits Page {
         pick-level(i) => { root.pick-sight-level(i); }
         begin => { root.start-sight(); }
     }
-    Rectangle { height: 18px; }
+    Rectangle { height: 16px; }
     DrillCard {
         title: "Rhythm reading";
         blurb: "Four new two-bar rhythms to tap in time with the metronome.";
@@ -1201,7 +1197,7 @@ export component Practice inherits Page {
         pick-level(i) => { root.pick-rhythm-level(i); }
         begin => { root.start-rhythm-reading(); }
     }
-    Rectangle { height: 18px; }
+    Rectangle { height: 16px; }
     DrillCard {
         title: "Chord finding";
         blurb: "A chord is named, you play it. The arranger's most-used skill, trained until it is instant.";
@@ -1212,28 +1208,24 @@ export component Practice inherits Page {
         pick-level(i) => { root.pick-chord-level(i); }
         begin => { root.start-chords(); }
     }
-    Rectangle { height: 18px; }
+    Rectangle { height: 16px; }
     Surface {
         VerticalLayout {
-            padding: 22px;
-            spacing: 12px;
-            HorizontalLayout {
-                spacing: 18px;
-                VerticalLayout {
-                    alignment: center;
-                    spacing: 3px;
-                    Text {
-                        text: "Metronome";
-                        font-family: Theme.serif;
-                        font-size: 25px;
-                        color: Theme.ink;
-                    }
-                    Text {
-                        text: "A steady click for practising anything. The first beat of each bar is higher.";
-                        font-size: 13px;
-                        color: Theme.muted;
-                        wrap: word-wrap;
-                    }
+            padding: 24px;
+            spacing: 20px;
+            VerticalLayout {
+                spacing: 4px;
+                Text {
+                    text: "Metronome";
+                    font-size: 18px;
+                    font-weight: 600;
+                    color: Theme.ink;
+                }
+                Text {
+                    text: "A steady click for practising anything. The first beat of each bar is higher.";
+                    font-size: 14px;
+                    color: Theme.muted;
+                    wrap: word-wrap;
                 }
             }
             HorizontalLayout {
@@ -1247,11 +1239,11 @@ export component Practice inherits Page {
                 }
                 VerticalLayout {
                     alignment: center;
-                    min-width: 120px;
+                    min-width: 112px;
                     Text {
                         text: "\{root.metronome-bpm}";
-                        font-family: Theme.serif;
-                        font-size: 34px;
+                        font-size: 28px;
+                        font-weight: 500;
                         color: Theme.ink;
                         horizontal-alignment: center;
                     }
@@ -1279,6 +1271,7 @@ export component Practice inherits Page {
                 }
                 Rectangle { horizontal-stretch: 1; }
                 Btn {
+                    primary: root.metronome-on;
                     text: root.metronome-on ? "Stop" : "Start";
                     clicked => { root.metronome-toggle(); }
                 }
@@ -1297,26 +1290,24 @@ export component Library inherits Page {
     for book in root.books: VerticalLayout {
         padding-bottom: 16px;
         Surface {
-            border-color: Theme.hairline;
             HorizontalLayout {
                 padding: 16px;
-                padding-right: 22px;
+                padding-right: 24px;
                 spacing: 20px;
                 VerticalLayout {
                     alignment: start;
                     Picture {
-                        width: 100px;
-                        height: 130px;
+                        width: 96px;
+                        height: 128px;
                         source: book.image;
                     }
                 }
                 VerticalLayout {
                     alignment: center;
-                    spacing: 5px;
+                    spacing: 6px;
                     Text {
                         text: book.title;
-                        font-family: Theme.serif;
-                        font-size: 22px;
+                        font-size: 18px;
                         font-weight: 600;
                         color: Theme.ink;
                         wrap: word-wrap;
@@ -1324,8 +1315,7 @@ export component Library inherits Page {
                     Text {
                         text: book.byline;
                         font-size: 13px;
-                        color: Theme.brass;
-                        font-weight: 600;
+                        color: Theme.muted;
                     }
                     Text {
                         text: book.blurb;
@@ -1335,7 +1325,7 @@ export component Library inherits Page {
                     }
                     Text {
                         text: book.used;
-                        font-size: 12px;
+                        font-size: 13px;
                         color: Theme.ink;
                         wrap: word-wrap;
                     }
@@ -1351,16 +1341,15 @@ component SettingRow inherits HorizontalLayout {
 
     padding-top: 16px;
     padding-bottom: 16px;
-    padding-left: 4px;
-    spacing: 20px;
+    spacing: 24px;
     VerticalLayout {
         horizontal-stretch: 1;
         alignment: center;
-        spacing: 3px;
+        spacing: 4px;
         Text {
             text: root.title;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 500;
             color: Theme.ink;
         }
         Text {
@@ -1402,23 +1391,23 @@ export component Setup inherits Page {
     }
     SettingRow {
         title: "Theme";
-        detail: "Light paper or a dark lacquer finish. System follows your desktop.";
+        detail: "A dark stage or a light room. System follows your desktop.";
         HorizontalLayout {
-            spacing: 6px;
+            spacing: 8px;
             Chip {
                 text: "System";
                 selected: root.theme-mode == 0;
                 clicked => { root.set-theme(0); }
             }
             Chip {
-                text: "Light";
-                selected: root.theme-mode == 1;
-                clicked => { root.set-theme(1); }
-            }
-            Chip {
                 text: "Dark";
                 selected: root.theme-mode == 2;
                 clicked => { root.set-theme(2); }
+            }
+            Chip {
+                text: "Light";
+                selected: root.theme-mode == 1;
+                clicked => { root.set-theme(1); }
             }
         }
     }
@@ -1433,28 +1422,28 @@ export component Setup inherits Page {
     }
     SettingRow {
         title: "Letter names in noteheads";
-        detail: "A reading aid, as in the first units of a beginner book. Turn it off once you read fluently.";
+        detail: "A reading aid for your first weeks. Turn it off once you read fluently.";
         Toggle {
             on: root.names;
             label: "Letter names in noteheads";
             toggled => { root.toggle-names(); }
         }
     }
-    Rectangle { height: 20px; }
+    Rectangle { height: 24px; }
     SectionHead {
         title: "Timing";
     }
+    Rectangle { height: 8px; }
     LessonRow {
         card: root.calibration;
         clicked => { root.calibrate(); }
     }
-    Rectangle { height: 30px; }
+    Rectangle { height: 32px; }
     SectionHead {
         title: "Goal";
     }
     HorizontalLayout {
         padding-top: 16px;
-        padding-left: 4px;
         spacing: 20px;
         Picture {
             width: 120px;
@@ -1464,12 +1453,11 @@ export component Setup inherits Page {
         VerticalLayout {
             horizontal-stretch: 1;
             alignment: center;
-            spacing: 3px;
+            spacing: 4px;
             Text {
                 text: root.goal.title;
-                font-family: Theme.serif;
-                font-size: 22px;
-                font-weight: 600;
+                font-size: 16px;
+                font-weight: 500;
                 color: Theme.ink;
                 wrap: word-wrap;
             }
@@ -1490,7 +1478,7 @@ export component Setup inherits Page {
             }
         }
     }
-    Rectangle { height: 30px; }
+    Rectangle { height: 32px; }
     SectionHead {
         title: "Devices";
     }
@@ -1498,9 +1486,9 @@ export component Setup inherits Page {
         title: "Keyboard";
         detail: root.midi-connected ? "Connected: \{root.device}. Plugging in or out is picked up within two seconds." : root.device;
         Rectangle {
-            width: 12px;
-            height: 12px;
-            border-radius: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
             background: root.midi-connected ? Theme.good : Theme.faint;
         }
     }
@@ -1513,16 +1501,11 @@ export component Setup inherits Page {
             toggled => { root.toggle-echo(); }
         }
     }
-    VerticalLayout {
-        padding: 4px;
-        padding-top: 8px;
-        spacing: 6px;
-        Text {
-            text: "Sound: \{root.audio}";
-            font-size: 14px;
-            color: Theme.muted;
-            wrap: word-wrap;
-        }
+    Text {
+        text: "Sound: \{root.audio}";
+        font-size: 13px;
+        color: Theme.muted;
+        wrap: word-wrap;
     }
 }
 
@@ -1532,8 +1515,7 @@ component GoalRow inherits Surface {
 
     height: 148px;
     hover: ta.has-hover;
-    border-width: ta.has-hover ? 1.5px : 1px;
-    border-color: ta.has-hover ? Theme.brass : Theme.hairline;
+    border-color: ta.has-hover ? Theme.accent : Theme.hairline;
 
     accessible-role: button;
     accessible-label: goal.title;
@@ -1546,9 +1528,10 @@ component GoalRow inherits Surface {
     HorizontalLayout {
         padding: 12px;
         padding-right: 24px;
-        spacing: 22px;
+        spacing: 24px;
         Picture {
             width: 220px;
+            border-radius: 8px;
             source: goal.image;
         }
         VerticalLayout {
@@ -1556,9 +1539,8 @@ component GoalRow inherits Surface {
             spacing: 4px;
             Text {
                 text: goal.title;
-                font-family: Theme.serif;
-                font-size: 25px;
-                font-weight: 600;
+                font-size: 20px;
+                font-weight: 500;
                 color: Theme.ink;
                 wrap: word-wrap;
             }
@@ -1568,11 +1550,11 @@ component GoalRow inherits Surface {
                 color: Theme.muted;
                 wrap: word-wrap;
             }
+            Rectangle { height: 4px; }
             Text {
                 text: goal.meta;
                 font-size: 12px;
-                font-weight: 600;
-                color: Theme.brass;
+                color: Theme.faint;
             }
         }
     }
@@ -1585,17 +1567,17 @@ export component Onboarding inherits Page {
     column: 820px;
     Text {
         text: "PianoMate";
-        font-family: Theme.serif;
-        font-size: 20px;
-        color: Theme.brass;
+        font-size: 15px;
+        font-weight: 600;
+        color: Theme.muted;
     }
-    Rectangle { height: 10px; }
+    Rectangle { height: 16px; }
     PageTitle {
         title: "What do you want to play?";
         subtitle: "Choose where you are heading and PianoMate lays out the road: which skills to build, in which order. You can change it later.";
     }
     for goal[i] in root.goals: VerticalLayout {
-        padding-bottom: 14px;
+        padding-bottom: 12px;
         GoalRow {
             goal: goal;
             clicked => { root.pick(i); }

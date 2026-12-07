@@ -1,6 +1,6 @@
 // Practice screens: note reading and ear training, each a round of questions then results.
 import { Theme } from "theme.slint";
-import { Btn, ProgressBar, Card, Back } from "widgets.slint";
+import { Btn, KeyProgress, Card, Back } from "widgets.slint";
 import { Staff, StaffItem } from "staff.slint";
 import { Choice, ChoiceBtn } from "lesson.slint";
 
@@ -24,7 +24,7 @@ component Header inherits HorizontalLayout {
     in property <DrillState> state;
     callback leave;
 
-    height: 30px;
+    height: 32px;
     Back {
         width: 120px;
         text: "Leave practice";
@@ -33,9 +33,8 @@ component Header inherits HorizontalLayout {
     Text {
         horizontal-stretch: 1;
         text: "\{state.title} · \{state.level}";
-        font-family: Theme.serif;
-        font-italic: true;
-        font-size: 19px;
+        font-size: 15px;
+        font-weight: 500;
         color: Theme.ink;
         horizontal-alignment: center;
         vertical-alignment: center;
@@ -57,7 +56,7 @@ component Results inherits Card {
     callback leave;
 
     width: 520px;
-    height: 300px;
+    height: 320px;
     VerticalLayout {
         padding: 32px;
         spacing: 8px;
@@ -65,14 +64,14 @@ component Results inherits Card {
         Text {
             text: "Round complete";
             font-size: 13px;
-            font-weight: 600;
-            color: Theme.brass;
+            font-weight: 500;
+            color: Theme.muted;
             horizontal-alignment: center;
         }
         Text {
             text: state.score;
             font-family: Theme.serif;
-            font-size: 56px;
+            font-size: 64px;
             color: Theme.ink;
             horizontal-alignment: center;
         }
@@ -85,13 +84,12 @@ component Results inherits Card {
         }
         Text {
             text: state.advice;
-            font-family: Theme.serif;
-            font-size: 18px;
+            font-size: 16px;
             color: Theme.ink;
             horizontal-alignment: center;
             wrap: word-wrap;
         }
-        Rectangle { height: 10px; }
+        Rectangle { height: 12px; }
         HorizontalLayout {
             alignment: center;
             spacing: 12px;
@@ -118,16 +116,22 @@ export component NoteDrill inherits Rectangle {
     callback again;
 
     VerticalLayout {
-        padding: 28px;
-        padding-bottom: 20px;
+        padding: 32px;
+        padding-top: 24px;
         Header {
             state: root.state;
             leave => { root.leave(); }
         }
-        Rectangle { height: 14px; }
-        ProgressBar {
-            height: 4px;
-            value: root.state.count / max(1, root.state.total);
+        Rectangle { height: 16px; }
+        HorizontalLayout {
+            alignment: center;
+            KeyProgress {
+                count: root.state.total;
+                done: root.state.count;
+                current: root.state.finished ? -1 : root.state.count;
+                key-width: min(24px, (root.width - 64px) / max(1, root.state.total));
+                height: 18px;
+            }
         }
         if !root.state.finished: VerticalLayout {
             vertical-stretch: 1;
@@ -135,26 +139,38 @@ export component NoteDrill inherits Rectangle {
             spacing: 6px;
             Text {
                 text: root.state.prompt;
-                font-family: Theme.serif;
-                font-size: 26px;
+                font-size: 22px;
                 color: Theme.ink;
                 horizontal-alignment: center;
             }
             HorizontalLayout {
                 alignment: center;
-                Staff {
-                    items: root.staff;
-                    spaces: root.staff-spaces;
-                    rows: root.staff-rows;
-                    marks: root.marks;
-                    space: 21px;
+                padding-top: 16px;
+                padding-bottom: 8px;
+                Rectangle {
+                    border-radius: 16px;
+                    background: Theme.sheet;
+                        border-width: 1px;
+                        border-color: Theme.hairline;
+                    VerticalLayout {
+                        padding: 32px;
+                        padding-top: 16px;
+                        padding-bottom: 16px;
+                        Staff {
+                            items: root.staff;
+                            spaces: root.staff-spaces;
+                            rows: root.staff-rows;
+                            marks: root.marks;
+                            space: 22px;
+                        }
+                    }
                 }
             }
             Text {
                 height: 30px;
                 text: root.state.feedback;
                 font-size: 16px;
-                font-weight: 600;
+                font-weight: 500;
                 color: root.state.feedback-good ? Theme.good : Theme.bad;
                 horizontal-alignment: center;
             }
@@ -189,16 +205,22 @@ export component EarDrill inherits Rectangle {
     callback choose(index: int);
 
     VerticalLayout {
-        padding: 28px;
-        padding-bottom: 20px;
+        padding: 32px;
+        padding-top: 24px;
         Header {
             state: root.state;
             leave => { root.leave(); }
         }
-        Rectangle { height: 14px; }
-        ProgressBar {
-            height: 4px;
-            value: root.state.count / max(1, root.state.total);
+        Rectangle { height: 16px; }
+        HorizontalLayout {
+            alignment: center;
+            KeyProgress {
+                count: root.state.total;
+                done: root.state.count;
+                current: root.state.finished ? -1 : root.state.count;
+                key-width: min(24px, (root.width - 64px) / max(1, root.state.total));
+                height: 18px;
+            }
         }
         if !root.state.finished: VerticalLayout {
             vertical-stretch: 1;
@@ -206,8 +228,7 @@ export component EarDrill inherits Rectangle {
             spacing: 22px;
             Text {
                 text: root.state.prompt;
-                font-family: Theme.serif;
-                font-size: 26px;
+                font-size: 22px;
                 color: Theme.ink;
                 horizontal-alignment: center;
             }
@@ -217,8 +238,8 @@ export component EarDrill inherits Rectangle {
                     width: 96px;
                     height: 96px;
                     border-radius: 48px;
-                    background: play.has-hover ? Theme.brass : Theme.ink;
-                    animate background { duration: 120ms; }
+                    background: play.has-hover ? Theme.ink.darker(6%) : Theme.ink;
+                    animate background { duration: 140ms; }
                     accessible-role: button;
                     accessible-label: "Play the interval again";
                     accessible-action-default => { root.replay(); }
@@ -230,7 +251,7 @@ export component EarDrill inherits Rectangle {
                         viewbox-width: 28;
                         viewbox-height: 32;
                         commands: "M 0 0 L 28 16 L 0 32 Z";
-                        fill: play.has-hover ? #ffffff : Theme.on-ink;
+                        fill: Theme.on-ink;
                     }
                     play := TouchArea {
                         mouse-cursor: pointer;
@@ -258,7 +279,7 @@ export component EarDrill inherits Rectangle {
                 height: 30px;
                 text: root.state.feedback;
                 font-size: 16px;
-                font-weight: 600;
+                font-weight: 500;
                 color: root.state.feedback-good ? Theme.good : Theme.bad;
                 horizontal-alignment: center;
             }

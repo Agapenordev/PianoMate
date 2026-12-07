@@ -1,3 +1,4 @@
+import { Theme } from "theme.slint";
 
 export struct KeyState {
     note: int,
@@ -19,8 +20,8 @@ component PianoKey inherits Rectangle {
     border-bottom-left-radius: key.black ? 3px : 5px;
     border-bottom-right-radius: self.border-bottom-left-radius;
     background: key.black
-        ? (key.state == 2 || key.found ? #2f7d55 : key.state == 3 ? #b4232a : key.state == 1 ? #a8731a : key.hint ? #7a5a1c : #1c1a17)
-        : (key.state == 2 || key.found ? #a8d5bc : key.state == 3 ? #ebb5b1 : key.state == 1 ? #e8d5a4 : key.hint ? #f6e8c2 : #fcfaf4);
+        ? (key.state == 2 || key.found ? Theme.found-deep : key.state == 3 ? Theme.wrong-key-deep : key.state == 1 ? Theme.rh-deep : key.hint ? Theme.rh-deep.darker(30%) : Theme.key-black)
+        : (key.state == 2 || key.found ? Theme.found : key.state == 3 ? Theme.wrong-key : key.state == 1 ? Theme.rh : key.hint ? Theme.rh.brighter(25%) : Theme.key-white);
     animate background { duration: 90ms; }
 
     TouchArea {
@@ -32,7 +33,7 @@ component PianoKey inherits Rectangle {
     if key.region: Rectangle {
         y: 0;
         height: 10px;
-        background: #d6a04a;
+        background: Theme.picture-accent;
     }
 
     if key.hint: Rectangle {
@@ -41,7 +42,7 @@ component PianoKey inherits Rectangle {
         width: min(9px, parent.width - 4px);
         height: self.width;
         border-radius: self.width / 2;
-        background: key.black ? #e8c06a : #a8731a;
+        background: key.black ? Theme.rh : Theme.rh-deep;
     }
     if root.show-kbd && key.kbd != "": Text {
         y: parent.height - (key.black ? 20px : 40px);
@@ -50,7 +51,7 @@ component PianoKey inherits Rectangle {
         text: key.kbd;
         font-size: 11px;
         font-weight: 600;
-        color: key.black ? #c9c2b4 : #1c1a17;
+        color: key.black ? Theme.picture-muted : Theme.key-text;
     }
     if key.label != "": Text {
         y: parent.height - 19px;
@@ -58,8 +59,8 @@ component PianoKey inherits Rectangle {
         horizontal-alignment: center;
         text: key.label;
         font-size: 9px;
-        color: key.note == 60 ? #a8731a : #a39b8c;
-        font-weight: key.note == 60 ? 800 : 400;
+        color: key.note == 60 ? Theme.rh-deep : Theme.faint;
+        font-weight: key.note == 60 ? 600 : 400;
     }
 }
 
@@ -71,7 +72,7 @@ export component Keyboard inherits Rectangle {
     property <length> white-w: self.width / 52;
     property <length> felt: 5px;
 
-    background: #1c1a17;
+    background: Theme.key-black;
     accessible-role: none;
 
     // Two passes over one model so black keys always sit on top.
@@ -100,6 +101,6 @@ export component Keyboard inherits Rectangle {
     Rectangle {
         y: 0;
         height: root.felt;
-        background: #7a1f24;
+        background: Theme.felt;
     }
 }

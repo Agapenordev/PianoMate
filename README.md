@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="docs/screenshots/today.png" width="49%" alt="Today screen: goal, next lesson, daily plan">
-  <img src="docs/screenshots/grand.png" width="49%" alt="A two-hand passage on the grand staff with the hand-position panel">
+  <img src="docs/screenshots/grand.png" width="49%" alt="Left-hand chords in A minor on the score sheet, with the hand-position panel">
 </p>
 
 ---
@@ -66,7 +66,7 @@
 - **Your own road.** The goal you pick at first launch decides which stages make up your road.
 
 ### Comfortable to use
-- **Themes.** Light and dark, or follow the system.
+- **Themes.** A dark stage or a light room, or follow the system. The score always sits on an ivory sheet.
 - **Note names.** Letter names on the staff can be switched on for beginners.
 - **On-screen piano.** Optional, and hidden by default.
 - **MIDI hot-plug.** Turn your keyboard on at any time and it connects within two seconds.
@@ -83,7 +83,7 @@
 | **Practice**: endless generated drills | **Library**: the public-domain classics the road draws on |
 
 <p align="center">
-  <img src="docs/screenshots/light.png" width="60%" alt="Light theme: left-hand chords with fingering">
+  <img src="docs/screenshots/light.png" width="60%" alt="Light theme: the G pentascale with fingering">
   <br><em>Light theme</em>
 </p>
 
@@ -236,7 +236,7 @@ Lessons, code, and play-testing with a real keyboard are all welcome.
 
 ## Credits
 
-- **Fonts** (`crates/pianomate/ui/fonts`): [Bravura](https://github.com/steinbergmedia/bravura) for music symbols and [EB Garamond](https://github.com/octaviopardo/EBGaramond12), both under the SIL Open Font License.
+- **Fonts** (`crates/pianomate/ui/fonts`): [Bravura](https://github.com/steinbergmedia/bravura) for music symbols, [Figtree](https://github.com/erikdkennedy/figtree) for the interface and [Instrument Serif](https://github.com/Instrument/instrument-serif) for titles, all under the SIL Open Font License.
 - **Images**: public-domain paintings and portraits. Sources and licences are in [`content/images/CREDITS.md`](content/images/CREDITS.md).
 - **Repertoire**: public-domain works by Hanon, Czerny, Bach and his circle, Beethoven, Mozart, Burgmüller, Clementi and Chopin. All lesson text, exercises and arrangements are original to PianoMate.
 
