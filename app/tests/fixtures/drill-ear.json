@@ -1825,9 +1825,9 @@
   "staff": [
     {
       "kind": 1,
-      "glyph": "",
+      "glyph": "",
       "x": 0.8,
-      "y": 8.0,
+      "y": 6.0,
       "w": 0.0,
       "h": 0.0,
       "size": 0.0,
@@ -1837,7 +1837,7 @@
       "kind": 1,
       "glyph": "",
       "x": 5.2,
-      "y": 8.0,
+      "y": 5.0,
       "w": 0.0,
       "h": 0.0,
       "size": 0.0,
@@ -1905,10 +1905,384 @@
     }
   ],
   "figure": "posture",
-  "diagramKeys": [],
-  "diagramArcs": [],
-  "diagramWhites": 0.0,
-  "diagramRows": 0,
+  "diagramKeys": [
+    {
+      "x": 0.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 48,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 49,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 50,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 51,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 52,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 3.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 53,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 54,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 55,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 56,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 57,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 58,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 59,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 7.0,
+      "black": false,
+      "label": "you",
+      "marked": true,
+      "note": 60,
+      "found": false,
+      "middle": true,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 61,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 62,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 63,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 64,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 10.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 65,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 66,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 67,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 68,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 69,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 70,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 71,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 14.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 72,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 73,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 74,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 75,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 76,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 17.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 77,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 78,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 79,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 80,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 81,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 82,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 83,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    }
+  ],
+  "diagramArcs": [
+    {
+      "x1": 7.5,
+      "x2": 0.5,
+      "label": "lower",
+      "row": 0
+    },
+    {
+      "x1": 7.5,
+      "x2": 20.5,
+      "label": "higher",
+      "row": 0
+    }
+  ],
+  "diagramWhites": 21.0,
+  "diagramRows": 1,
   "handsLit": [
     false,
     false,
@@ -2006,6 +2380,146 @@
       "x": 0.0,
       "black": false,
       "label": "",
+      "marked": true,
+      "note": 43,
+      "found": false,
+      "middle": false,
+      "hand": 2
+    },
+    {
+      "x": 1.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 44,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 45,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 46,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 47,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 3.0,
+      "black": false,
+      "label": "5",
+      "marked": true,
+      "note": 48,
+      "found": false,
+      "middle": false,
+      "hand": 2
+    },
+    {
+      "x": 4.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 49,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 50,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 51,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 52,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": false,
+      "label": "2",
+      "marked": true,
+      "note": 53,
+      "found": false,
+      "middle": false,
+      "hand": 2
+    },
+    {
+      "x": 7.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 54,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 7.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 55,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 56,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": false,
+      "label": "",
       "marked": false,
       "note": 57,
       "found": false,
@@ -2013,7 +2527,7 @@
       "hand": 0
     },
     {
-      "x": 1.0,
+      "x": 9.0,
       "black": true,
       "label": "",
       "marked": false,
@@ -2023,7 +2537,7 @@
       "hand": 0
     },
     {
-      "x": 1.0,
+      "x": 9.0,
       "black": false,
       "label": "",
       "marked": false,
@@ -2033,9 +2547,9 @@
       "hand": 0
     },
     {
-      "x": 2.0,
+      "x": 10.0,
       "black": false,
-      "label": "",
+      "label": "1",
       "marked": true,
       "note": 60,
       "found": false,
@@ -2043,7 +2557,7 @@
       "hand": 1
     },
     {
-      "x": 3.0,
+      "x": 11.0,
       "black": true,
       "label": "",
       "marked": false,
@@ -2053,17 +2567,17 @@
       "hand": 0
     },
     {
-      "x": 3.0,
+      "x": 11.0,
       "black": false,
-      "label": "",
-      "marked": false,
+      "label": "1",
+      "marked": true,
       "note": 62,
       "found": false,
       "middle": false,
-      "hand": 0
+      "hand": 1
     },
     {
-      "x": 4.0,
+      "x": 12.0,
       "black": true,
       "label": "",
       "marked": false,
@@ -2073,27 +2587,78 @@
       "hand": 0
     },
     {
-      "x": 4.0,
+      "x": 12.0,
       "black": false,
-      "label": "",
-      "marked": false,
+      "label": "2",
+      "marked": true,
       "note": 64,
       "found": false,
       "middle": false,
+      "hand": 1
+    },
+    {
+      "x": 13.0,
+      "black": false,
+      "label": "3",
+      "marked": true,
+      "note": 65,
+      "found": false,
+      "middle": false,
+      "hand": 1
+    },
+    {
+      "x": 14.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 66,
+      "found": false,
+      "middle": false,
       "hand": 0
+    },
+    {
+      "x": 14.0,
+      "black": false,
+      "label": "4",
+      "marked": true,
+      "note": 67,
+      "found": false,
+      "middle": false,
+      "hand": 1
+    },
+    {
+      "x": 15.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 68,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": false,
+      "label": "5",
+      "marked": true,
+      "note": 69,
+      "found": false,
+      "middle": false,
+      "hand": 1
     }
   ],
-  "sideWhites": 5.0,
+  "sideWhites": 16.0,
   "sideHands": [
-    "Right hand: plays C4"
+    "Right hand: thumb on C4, little finger on A4",
+    "Left hand: little finger on C3"
   ],
   "sideFacts": [
-    "Right hand alone · free rhythm, ♩ = 80 for Listen",
-    "Notes: C4",
-    "Note values: whole (4 beats)"
+    "Both hands · 4 beats in a bar, ♩ = 80",
+    "Notes: G2 C3 F3 C4 D4 E4 F4 G4 A4",
+    "Note values: quarter (1 beat), half (2 beats), whole (4 beats)"
   ],
   "sideTips": [
-    "Use finger 1, the thumb, playing on its side tip.",
-    "Let the key come all the way back up before the next press."
+    "Finger 4 on G frees finger 5 for the stretch up to A.",
+    "The bass changes with the harmony: C, then F and C, then G and C."
   ]
 }

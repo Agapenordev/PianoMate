@@ -2116,6 +2116,7 @@ mod tests {
         write("onboarding", &c);
         let save = Save { goal: Some(c.curriculum.goals[0].id.clone()), ..Default::default() };
         let mut c = test_ctl(save);
+        c.rng = Rng::new(1); // the same drill questions every dump
         write("today", &c);
         for (name, page) in [("road", 1), ("library", 2), ("setup", 3), ("practice", 5)] {
             cmd(&mut c, Cmd::Navigate { page });
@@ -2126,17 +2127,20 @@ mod tests {
         let lesson = |c: &Ctl, kind: fn(&Step) -> bool| {
             c.lessons.iter().enumerate().find_map(|(i, l)| Some((i, l.steps.iter().position(kind)?))).unwrap()
         };
+        // Steps that show the hard parts: a key diagram, a quiz, and both hands with the piano below.
         for (name, kind) in [
-            ("lesson-explain", (|s| matches!(s, Step::Explain { .. })) as fn(&Step) -> bool),
+            ("lesson-explain", (|s| matches!(s, Step::Explain { show: Show::Keys(_), .. })) as fn(&Step) -> bool),
             ("lesson-quiz", |s| matches!(s, Step::Quiz { .. })),
-            ("lesson-play", |s| matches!(s, Step::Play { hide: false, .. })),
+            ("lesson-play", |s| matches!(s, Step::Play { hide: false, .. }) && s.music().is_some_and(|m| m.fingering(pianomate_core::music::Hand::Left).len() > 0 && m.fingering(pianomate_core::music::Hand::Right).len() > 0)),
         ] {
             let (i, step) = lesson(&c, kind);
+            c.save.show_keyboard = name == "lesson-play";
             c.open(i);
             c.session.as_mut().unwrap().1.jump(step);
             c.enter_step();
             write(name, &c);
         }
+        c.save.show_keyboard = false;
         let i = c.lesson_index("f01-hands-and-keys").unwrap();
         c.open(i);
         let n = c.lessons[i].steps.len();

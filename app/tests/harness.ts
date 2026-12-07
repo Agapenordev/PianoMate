@@ -16,3 +16,8 @@ export async function open(page: Page, fixture: string, overrides: Record<string
 export function sent(page: Page): Promise<unknown[]> {
   return page.evaluate(() => (window as any).__sent);
 }
+
+/** Sends an event to the page as Rust would. */
+export async function emit(page: Page, event: string, payload: unknown) {
+  await page.evaluate(([e, p]) => (window as any).__emit(e, p), [event, payload] as const);
+}

@@ -8,6 +8,10 @@
   import Library from './shell/Library.svelte';
   import Setup from './shell/Setup.svelte';
   import Onboarding from './shell/Onboarding.svelte';
+  import LessonView from './lesson/LessonView.svelte';
+  import Complete from './lesson/Complete.svelte';
+  import Calibrate from './lesson/Calibrate.svelte';
+  import Keyboard from './music/Keyboard.svelte';
 
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
   let systemDark = $state(dark.matches);
@@ -49,6 +53,7 @@
 
 {#if $view}
   {@const v = $view}
+  <div class="app">
   <main data-screen={v.screen}>
     {#if v.screen === 0}
       <Sidebar view={v} />
@@ -63,12 +68,20 @@
     {:else if v.screen === 4}
       <div class="content"><Onboarding view={v} /></div>
     {:else}
-      <p>Screen {v.screen}</p>
+      <div class="content">
+        {#if v.screen === 1}<LessonView view={v} />
+        {:else if v.screen === 2}<Complete view={v} />
+        {:else if v.screen === 3}<Calibrate view={v} />
+        {:else}<p>Screen {v.screen}</p>{/if}
+      </div>
     {/if}
   </main>
+  {#if v.showPiano}<Keyboard keys={v.keys} showKbd={v.showKbd} />{/if}
+  </div>
 {/if}
 
 <style>
-  main { height: 100%; display: flex; }
+  .app { height: 100%; display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; }
   .content { flex: 1; min-width: 0; height: 100%; }
 </style>

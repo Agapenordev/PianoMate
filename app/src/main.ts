@@ -12,6 +12,8 @@ if (test) {
     if (cmd === 'ready') return JSON.stringify(test);
   }, { shouldMockEvents: true });
   mockConvertFileSrc('linux');
+  const { emit } = await import('@tauri-apps/api/event');
+  (window as any).__emit = emit;
 }
 await connect();
 mount(App, { target: document.getElementById('app')! });

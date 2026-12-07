@@ -1824,10 +1824,384 @@
   "body": "Which note sits just left of every group of two black keys?",
   "staff": [],
   "figure": "",
-  "diagramKeys": [],
-  "diagramArcs": [],
-  "diagramWhites": 0.0,
-  "diagramRows": 0,
+  "diagramKeys": [
+    {
+      "x": 0.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 48,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 49,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 50,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 51,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 52,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 3.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 53,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 54,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 55,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 56,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 57,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 58,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 59,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 7.0,
+      "black": false,
+      "label": "you",
+      "marked": true,
+      "note": 60,
+      "found": false,
+      "middle": true,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 61,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 62,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 63,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 64,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 10.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 65,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 66,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 67,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 68,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 69,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 70,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 71,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 14.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 72,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 73,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 74,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 75,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 76,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 17.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 77,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 78,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 79,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 80,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 81,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 82,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 83,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    }
+  ],
+  "diagramArcs": [
+    {
+      "x1": 7.5,
+      "x2": 0.5,
+      "label": "lower",
+      "row": 0
+    },
+    {
+      "x1": 7.5,
+      "x2": 20.5,
+      "label": "higher",
+      "row": 0
+    }
+  ],
+  "diagramWhites": 21.0,
+  "diagramRows": 1,
   "handsLit": [
     false,
     false,
