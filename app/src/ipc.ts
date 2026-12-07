@@ -60,7 +60,9 @@ export function act(cmd: Cmd): void {
 
 /** A picture's URL from the absolute path Rust gives (empty: none). */
 export function img(path: string): string {
-  return path ? convertFileSrc(path) : '';
+  if (!path) return '';
+  // Playwright: fixture paths are relative to the repository, served by the dev server.
+  return (window as any).__TEST_VIEW ? `/${path}` : convertFileSrc(path);
 }
 
 export async function connect() {
