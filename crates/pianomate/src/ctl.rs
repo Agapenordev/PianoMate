@@ -217,8 +217,9 @@ pub struct Ctl {
     metronome_on: bool,
     /// Play steps are played in time with a count-in, instead of at the learner's own pace.
     in_time: bool,
-    /// Events of the current passage sounding during Listen, and which playback is current.
-    listening: Option<Vec<usize>>,
+    /// Events of the current passage sounding during Listen, with their keys (to release them even
+    /// after the step has changed), and which playback is current.
+    listening: Option<Vec<(usize, Vec<u8>)>>,
     listen_generation: i32,
     rng: Rng,
     last_key_ms: Option<f64>,
@@ -1089,9 +1090,9 @@ impl Ctl {
             set_key(&mut self.view, p.midi(), |k| k.state = on as i32);
         }
         let sounding = self.listening.get_or_insert_with(Vec::new);
-        sounding.retain(|&i| i != event as usize);
+        sounding.retain(|s| s.0 != event as usize);
         if on {
-            sounding.push(event as usize);
+            sounding.push((event as usize, e.pitches.iter().map(|p| p.midi()).collect()));
         }
         self.update();
     }
@@ -1100,11 +1101,10 @@ impl Ctl {
     fn stop_listening(&mut self) {
         let Some(sounding) = self.listening.take() else { return };
         self.listen_generation += 1;
-        let music = self.session.as_ref().and_then(|(_, s)| s.current()).and_then(Step::music).unwrap_or_default();
-        for i in sounding {
-            for p in &music.events[i].pitches {
-                self.audio.sender()(Msg::Midi([0x80, p.midi(), 0]));
-                set_key(&mut self.view, p.midi(), |k| k.state = 0);
+        for (_, keys) in sounding {
+            for key in keys {
+                self.audio.sender()(Msg::Midi([0x80, key, 0]));
+                set_key(&mut self.view, key, |k| k.state = 0);
             }
         }
         self.update();
@@ -1617,7 +1617,7 @@ impl Ctl {
         // Per event on the staff: 0 plain, 1 right, 2 wrong, 3 next to play.
         let marks: Vec<i32> = match (step, session, &self.rhythm) {
             (Some(Step::Play { .. }), Some(s), run) => match (&self.listening, run) {
-                (Some(sounding), _) => (0..s.marks().len()).map(|i| if sounding.contains(&i) { 3 } else { 0 }).collect(),
+                (Some(sounding), _) => (0..s.marks().len()).map(|i| if sounding.iter().any(|s| s.0 == i) { 3 } else { 0 }).collect(),
                 // Playing in time: colour each moment's events by its timing mark.
                 (None, Some(r)) if !r.keys.is_empty() => {
                     let mut marks = vec![0; s.music().events.len()];
@@ -2098,6 +2098,21 @@ mod tests {
         assert_eq!(c.view().screen, 0);
         at_first_play(&mut c, "f04-thirds-rests-c-chord");
         c.handle(early.into_iter().next().unwrap());
+        assert!(c.view().keys.iter().all(|k| k.state == 0));
+    }
+
+    #[test]
+    fn leaving_while_a_listen_note_sounds_releases_it() {
+        let (mut c, rx) = test_ctl_with(Save::default());
+        cmd(&mut c, Cmd::PickGoal { index: 0 });
+        at_first_play(&mut c, "f04-thirds-rests-c-chord");
+        cmd(&mut c, Cmd::Listen);
+        // The first chord starts sounding, then the learner leaves.
+        let first = rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        c.handle(first);
+        assert!(c.view().keys.iter().any(|k| k.state == 1));
+        cmd(&mut c, Cmd::Home);
+        assert_eq!(c.view().screen, 0);
         assert!(c.view().keys.iter().all(|k| k.state == 0));
     }
 

@@ -127,13 +127,22 @@ fn control(mut ctl: Ctl, inbox: Receiver<Event>, app: AppHandle, shown: Arc<Mute
     loop {
         // A timed run moves the playhead every frame; otherwise just wait for something to happen.
         let wait = Duration::from_millis(if ctl.running() { 16 } else { 1000 });
-        match inbox.recv_timeout(wait) {
-            Ok(event) => ctl.handle(event),
-            Err(RecvTimeoutError::Timeout) => {}
+        let event = match inbox.recv_timeout(wait) {
+            Ok(event) => Some(event),
+            Err(RecvTimeoutError::Timeout) => None,
             Err(RecvTimeoutError::Disconnected) => return,
-        }
-        if ctl.running() {
-            ctl.tick();
+        };
+        // A bug in one event must not freeze the window: log it and carry on with the next.
+        let step = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            if let Some(event) = event {
+                ctl.handle(event);
+            }
+            if ctl.running() {
+                ctl.tick();
+            }
+        }));
+        if step.is_err() {
+            eprintln!("an event failed; see the panic message above");
         }
         // shortcut: serializes the whole view after every event to spot changes; diff by field if it shows in profiles.
         let json = serde_json::to_string(ctl.view()).unwrap();

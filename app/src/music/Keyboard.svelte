@@ -30,7 +30,7 @@
   {#each [false, true] as black}
     {#each keys.filter((k) => k.black === black) as k (k.note)}
       <button
-        class="key" class:black aria-label="Key {k.note}" tabindex="-1"
+        class="key" class:black aria-label="Key {k.note}" tabindex="-1" data-note={k.note}
         style:left="{black ? k.x * ww - ww * 0.31 : k.x * ww + 0.5}px"
         style:width="{black ? ww * 0.62 : ww - 1}px"
         style:background={fill(k)}

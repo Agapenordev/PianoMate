@@ -12,6 +12,8 @@
   import Complete from './lesson/Complete.svelte';
   import Calibrate from './lesson/Calibrate.svelte';
   import Keyboard from './music/Keyboard.svelte';
+  import NoteDrill from './drill/NoteDrill.svelte';
+  import EarDrill from './drill/EarDrill.svelte';
 
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
   let systemDark = $state(dark.matches);
@@ -72,7 +74,8 @@
         {#if v.screen === 1}<LessonView view={v} />
         {:else if v.screen === 2}<Complete view={v} />
         {:else if v.screen === 3}<Calibrate view={v} />
-        {:else}<p>Screen {v.screen}</p>{/if}
+        {:else if v.screen === 5}<NoteDrill view={v} />
+        {:else if v.screen === 6}<EarDrill view={v} />{/if}
       </div>
     {/if}
   </main>
