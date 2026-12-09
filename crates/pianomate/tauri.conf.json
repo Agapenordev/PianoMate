@@ -28,9 +28,12 @@
       "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; font-src 'self'",
       "assetProtocol": {
         "enable": true,
-        "scope": [
-          "**/content/images/**"
-        ]
+        "scope": {
+          "allow": [
+            "**/content/images/**"
+          ],
+          "requireLiteralLeadingDot": false
+        }
       }
     }
   },

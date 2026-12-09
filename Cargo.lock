@@ -2664,7 +2664,7 @@ dependencies = [
 
 [[package]]
 name = "pianomate"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "cpal",
  "directories",
@@ -2683,7 +2683,7 @@ dependencies = [
 
 [[package]]
 name = "pianomate-core"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "ron",
  "serde",
