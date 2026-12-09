@@ -3,6 +3,7 @@
   import Icon from '../widgets/Icon.svelte';
   import KeyProgress from '../widgets/KeyProgress.svelte';
   import { update } from '../update';
+  import logo from '../logo.svg';
   let { view }: { view: View } = $props();
 
   const learn = [
@@ -17,11 +18,7 @@
 
 <nav>
   <div class="brand">
-    <!-- A tiny keyboard as the mark -->
-    <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true">
-      <rect width="22" height="18" rx="4" fill="var(--ink)" />
-      {#each [0, 1, 2] as i}<rect x={i * 7 + 4} width="3" height="11" fill="var(--night)" />{/each}
-    </svg>
+    <img src={logo} width="26" height="26" alt="" />
     PianoMate
   </div>
 

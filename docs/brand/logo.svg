@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- PianoMate: four keys, C D E F, with the next key to play lit. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232327"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf9f4"/>
+      <stop offset="1" stop-color="#e9e4d8"/>
+    </linearGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c66a"/>
+      <stop offset="1" stop-color="#e09a2c"/>
+    </linearGradient>
+    <linearGradient id="ebony" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b30"/>
+      <stop offset="1" stop-color="#0e0e10"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <!-- felt strip -->
+  <rect x="92" y="128" width="328" height="12" rx="3" fill="#7a1f24"/>
+  <!-- white keys -->
+  <path d="M92 140h76v220a16 16 0 0 1-16 16h-44a16 16 0 0 1-16-16z" fill="url(#ivory)"/>
+  <path d="M176 140h76v220a16 16 0 0 1-16 16h-44a16 16 0 0 1-16-16z" fill="url(#ivory)"/>
+  <path d="M260 140h76v220a16 16 0 0 1-16 16h-44a16 16 0 0 1-16-16z" fill="url(#lit)"/>
+  <path d="M344 140h76v220a16 16 0 0 1-16 16h-44a16 16 0 0 1-16-16z" fill="url(#ivory)"/>
+  <!-- black keys: C#, D# (none between E and F) -->
+  <path d="M146 140h52v128a10 10 0 0 1-10 10h-32a10 10 0 0 1-10-10z" fill="url(#ebony)"/>
+  <path d="M230 140h52v128a10 10 0 0 1-10 10h-32a10 10 0 0 1-10-10z" fill="url(#ebony)"/>
+</svg>
