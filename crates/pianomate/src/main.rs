@@ -39,6 +39,13 @@ fn ready(shown: State<Shown>) -> Option<String> {
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
+    // WebKitGTK's DMA-BUF renderer makes clicks, hover and scrolling lag on hybrid-GPU Wayland laptops.
+    // Set before any thread starts; an explicit value in the environment still wins.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+        // SAFETY: first statement of main, no other threads exist yet.
+        unsafe { std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1") };
+    }
     // A packaged release keeps content/ and assets/ beside the executable; launched from elsewhere, look there.
     if !Path::new(CONTENT).exists() {
         if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
