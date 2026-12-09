@@ -46,20 +46,20 @@ fn main() -> Result<(), Box<dyn Error>> {
         // SAFETY: first statement of main, no other threads exist yet.
         unsafe { std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1") };
     }
-    // A packaged release keeps content/ and assets/ beside the executable; launched from elsewhere, look there.
-    if !Path::new(CONTENT).exists() {
-        if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
-            let _ = std::env::set_current_dir(dir);
-        }
-    }
-    // `cargo tauri dev` runs from this crate; the content lives at the repository root.
-    if !Path::new(CONTENT).exists() {
-        let _ = std::env::set_current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."));
-    }
-    let sf_path = std::env::args().nth(1).unwrap_or("assets/piano.sf2".into());
-    let lessons = ctl::load_lessons(&format!("{CONTENT}/lessons"))?;
+    // Where content/ and assets/ live: the working directory (`cargo run`), beside the executable (Windows
+    // install, zip), ../lib/PianoMate (Linux AppImage), or the repository (`cargo tauri dev`).
+    // Never change directory: an AppImage's WebKit finds its helper processes relative to it.
+    let exe_dir = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)).unwrap_or_default();
+    let root = [PathBuf::from("."), exe_dir.clone(), exe_dir.join("../lib/PianoMate"), PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))]
+        .into_iter()
+        .find(|dir| dir.join(CONTENT).exists())
+        .and_then(|dir| fs::canonicalize(dir).ok())
+        .ok_or("the content folder is missing")?;
+    let content = root.join(CONTENT);
+    let sf_path = std::env::args().nth(1).unwrap_or_else(|| root.join("assets/piano.sf2").display().to_string());
+    let lessons = ctl::load_lessons(&content.join("lessons").display().to_string())?;
     let ids: Vec<&str> = lessons.iter().map(|l| l.id.as_str()).collect();
-    let curriculum_path = format!("{CONTENT}/curriculum.ron");
+    let curriculum_path = content.join("curriculum.ron").display().to_string();
     let curriculum = fs::read_to_string(&curriculum_path)
         .map_err(|e| e.to_string())
         .and_then(|text| Curriculum::parse(&text, &ids))
@@ -75,11 +75,13 @@ fn main() -> Result<(), Box<dyn Error>> {
     let save = fs::read_to_string(&save_path).map(|text| save::parse(&text)).unwrap_or_default();
 
     let (events, inbox) = mpsc::channel();
-    let ctl = Ctl::new(lessons, curriculum, save, save_path, audio, events.clone());
+    let ctl = Ctl::new(lessons, curriculum, save, save_path, content.join("images"), audio, events.clone());
     let echo = ctl.echo();
     let shown = Arc::new(Mutex::new(None));
 
     let app = tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .manage(events.clone())
         .manage(Shown(shown.clone()))
         .invoke_handler(tauri::generate_handler![act, ready])

@@ -1884,7 +1884,7 @@ fn set_key(app: &mut View, note: u8, edit: impl Fn(&mut KeyState)) {
 }
 
 impl Ctl {
-    pub fn new(lessons: Vec<Lesson>, curriculum: Curriculum, save: Save, save_path: PathBuf, audio: Audio, events: Sender<Event>) -> Ctl {
+    pub fn new(lessons: Vec<Lesson>, curriculum: Curriculum, save: Save, save_path: PathBuf, images: PathBuf, audio: Audio, events: Sender<Event>) -> Ctl {
         let view = View {
             theme: save.theme,
             keys: build_keys(),
@@ -1902,7 +1902,7 @@ impl Ctl {
             view,
             playhead: -1.0,
             events,
-            images: fs::canonicalize(format!("{CONTENT}/images")).unwrap_or_else(|_| PathBuf::from(format!("{CONTENT}/images"))),
+            images,
             audio,
             lessons,
             curriculum,
@@ -2041,7 +2041,7 @@ mod tests {
         let curriculum = Curriculum::parse(&fs::read_to_string(format!("{CONTENT}/curriculum.ron")).unwrap(), &ids).unwrap();
         let (tx, rx) = mpsc::channel();
         let path = std::env::temp_dir().join(format!("pianomate-test-{}-{:?}.ron", std::process::id(), std::thread::current().id()));
-        (Ctl::new(lessons, curriculum, save, path, Audio::silent("test"), tx), rx)
+        (Ctl::new(lessons, curriculum, save, path, fs::canonicalize(format!("{CONTENT}/images")).unwrap(), Audio::silent("test"), tx), rx)
     }
 
     fn test_ctl(save: Save) -> Ctl {

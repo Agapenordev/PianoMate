@@ -14,5 +14,9 @@
     "svelte": "^5.60.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1"
   }
 }

@@ -6,20 +6,20 @@ Instructions for AI assistants (Claude Code, Codex, Cursor and others) working i
 
 ```sh
 cargo test                 # all unit and content tests (pianomate-core); fast
-cargo build                # the app; first build is slow
-cargo run                  # needs assets/piano.sf2 (not in git); see CONTRIBUTING.md
+cd crates/pianomate && cargo tauri dev   # the app with live reload; needs assets/piano.sf2 (not in git)
+cd app && npx playwright test           # UI tests against Rust-dumped fixtures
 grep -rn "shortcut:" crates   # known limits, each with its upgrade condition
 ```
 
-Linux builds need ALSA headers (`libasound2-dev` or `alsa-devel`).
+Linux builds need ALSA and WebKitGTK 4.1 headers (Debian: `libasound2-dev libwebkit2gtk-4.1-dev`; openSUSE: `alsa-devel webkit2gtk3-devel`).
 
 ## Where things go
 
 | Change | Location |
 |---|---|
 | Parsing, grading, lesson flow, drill generation, staff layout | `crates/pianomate-core/src/*`, with a `#[test]` |
-| Wiring logic to the UI, audio, MIDI, saving | `crates/pianomate/src/main.rs` (`Ctl`) or `audio.rs` |
-| Screens and visuals | `crates/pianomate/ui/*.slint`. New properties and callbacks go on `App` in `app.slint` |
+| Wiring logic to the UI, audio, MIDI, saving | `crates/pianomate/src/ctl.rs` (`Ctl`), `main.rs` (Tauri) or `audio.rs` |
+| Screens and visuals | `app/src/**/*.svelte` (Svelte 5). New data goes on `View` in `view.rs` and `app/src/ipc.ts`; commands on `Cmd` |
 | Lessons | `content/lessons/<id>.ron`, placed in `content/curriculum.ron` (a stage's `lessons`, and each goal's `stages` for a new stage) |
 
 ## Rules
@@ -31,11 +31,8 @@ Linux builds need ALSA headers (`libasound2-dev` or `alsa-devel`).
 - **The audio thread is real-time.** In `audio.rs` render code: no allocation, no locks, no I/O. Send work through `Msg` on the `rtrb` queue.
 - **Use one clock.** Timestamp key events with `audio::now_ms()`.
 - **Keep saves backward-compatible.** New `Save` fields need `#[serde(default)]`, and a zero or empty value must mean "not set". Derived `Default` ignores `serde(default = …)`.
-- **Theme colours only.** Use `Theme.*` in Slint and never hard-code colours. Check light and dark.
-- **Slint gotchas.**
-  - A callback can't share a name with a property or another element's callback.
-  - Some names are reserved, e.g. `max-width` on custom components.
-  - Use `slint::set_xdg_app_id` only after the window exists.
+- **Theme colours only.** Use the CSS variables in `app/src/theme.css`; never hard-code colours. Check light and dark.
+- **Releases.** Push a tag `vX.Y.Z` (bump `version` in Cargo.toml first): CI builds and signs the Windows installer and Linux AppImage, and installed apps offer the update in Settings.
 - **Ids starting `practice-`** are generated drill lessons. They never count toward progress or the resume point.
 - **Small diffs.**
   - Reuse existing helpers and widgets: `Btn`, `Chip`, `Card`, `KeyDiagram`, `Session` methods.
@@ -45,7 +42,7 @@ Linux builds need ALSA headers (`libasound2-dev` or `alsa-devel`).
 
 ## Verifying UI changes
 
-The app can't be driven headlessly. Build it, run it, and check the screen you changed in both themes: Setup → Theme. If you can take screenshots of a window, include them in the pull request. If you can't run the app, say so; don't claim the change is visually verified.
+Run `npx playwright test` in `app/` (screenshots in both themes; refresh with `--update-snapshots` after a deliberate change and look at them). Then check the real window with `cargo tauri dev`. If you can take screenshots of a window, include them in the pull request. If you can't run the app, say so; don't claim the change is visually verified.
 
 ## Before you finish
 

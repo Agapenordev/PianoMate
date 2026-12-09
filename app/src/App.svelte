@@ -13,6 +13,11 @@
   import Keyboard from './music/Keyboard.svelte';
   import NoteDrill from './drill/NoteDrill.svelte';
   import EarDrill from './drill/EarDrill.svelte';
+  import { checkForUpdate } from './update';
+
+  // Look for a new release once at launch, quietly (tests opt in).
+  const w = window as any;
+  if (!w.__TEST_VIEW || w.__CHECK_AT_START) checkForUpdate(true);
 
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
   let systemDark = $state(dark.matches);

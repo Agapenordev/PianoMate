@@ -8,8 +8,13 @@ if (test) {
   // Playwright: no Rust behind the page. Record commands; `ready` answers with the fixture.
   const { mockIPC, mockConvertFileSrc } = await import('@tauri-apps/api/mocks');
   mockIPC((cmd, args: any) => {
-    if (cmd === 'act') (window as any).__sent.push(args.cmd);
+    const w = window as any;
+    (w.__calls ??= []).push(cmd);
+    if (cmd === 'act') w.__sent.push(args.cmd);
     if (cmd === 'ready') return JSON.stringify(test);
+    if (cmd === 'plugin:app|version') return '0.1.0';
+    // A test can offer an update by setting window.__UPDATE before the page loads.
+    if (cmd === 'plugin:updater|check') return w.__UPDATE ?? null;
   }, { shouldMockEvents: true });
   mockConvertFileSrc('linux');
   const { emit } = await import('@tauri-apps/api/event');

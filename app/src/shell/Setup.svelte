@@ -8,6 +8,7 @@
   import Btn from '../widgets/Btn.svelte';
   import Picture from '../widgets/Picture.svelte';
   import LessonRow from './LessonRow.svelte';
+  import { update, version, checkForUpdate, installUpdate } from '../update';
   let { view }: { view: View } = $props();
   const themes = [{ text: 'System', mode: 0 }, { text: 'Dark', mode: 2 }, { text: 'Light', mode: 1 }];
 </script>
@@ -17,7 +18,7 @@
 {/snippet}
 
 <Page>
-  <PageTitle title="Setup" />
+  <PageTitle title="Settings" />
   <SectionHead title="Appearance" />
   <div class="setting">
     {@render row('Theme', 'A dark stage or a light room. System follows your desktop.')}
@@ -55,6 +56,24 @@
     <Toggle on={view.echoMidi} label="PianoMate's piano sound for your keyboard" ontoggle={() => act({ type: 'toggleEcho' })} />
   </div>
   <p class="sound">Sound: {view.audioInfo}</p>
+
+  <div class="gap big"></div>
+  <SectionHead title="Updates" />
+  <div class="setting">
+    <div class="text">
+      <b>PianoMate {$version}</b>
+      {#if $update.kind === 'available'}
+        <p class="new">Version {$update.version} is ready</p>
+        {#if $update.notes}<p>{$update.notes}</p>{/if}
+      {:else if $update.kind === 'checking'}<p>Looking for a new version</p>
+      {:else if $update.kind === 'latest'}<p>You have the latest version</p>
+      {:else if $update.kind === 'installing'}<p>Downloading and installing · {$update.percent}%. PianoMate restarts when it is done.</p>
+      {:else if $update.kind === 'error'}<p class="bad">Could not update: {$update.message}</p>
+      {:else}<p>New lessons and fixes arrive as updates from GitHub.</p>{/if}
+    </div>
+    {#if $update.kind === 'available'}<Btn text="Install and restart" onclick={installUpdate} />
+    {:else}<Btn primary={false} text="Check for updates" enabled={$update.kind !== 'checking' && $update.kind !== 'installing'} onclick={() => checkForUpdate()} />{/if}
+  </div>
 </Page>
 
 <style>
@@ -72,4 +91,6 @@
   .dot { width: 8px; height: 8px; border-radius: 4px; background: var(--faint); }
   .dot.on { background: var(--good); }
   .sound { font-size: 13px; }
+  .new { color: var(--accent); font-weight: 500; }
+  .bad { color: var(--bad); }
 </style>

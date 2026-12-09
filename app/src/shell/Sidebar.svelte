@@ -2,6 +2,7 @@
   import { act, type View } from '../ipc';
   import Icon from '../widgets/Icon.svelte';
   import KeyProgress from '../widgets/KeyProgress.svelte';
+  import { update } from '../update';
   let { view }: { view: View } = $props();
 
   const learn = [
@@ -50,7 +51,9 @@
       {#each view.week as day}<span class="day" class:today={day.today}><i class:some={day.minutes > 0}></i>{day.label}</span>{/each}
     </div>
   </div>
-  <button class="item" class:active={active(3)} onclick={() => act({ type: 'navigate', page: 3 })}><Icon name="settings" />Settings</button>
+  <button class="item" class:active={active(3)} aria-label={$update.kind === 'available' ? 'Settings, update available' : 'Settings'} onclick={() => act({ type: 'navigate', page: 3 })}>
+    <Icon name="settings" />Settings{#if $update.kind === 'available'}<span class="badge">Update</span>{/if}
+  </button>
   <div class="device"><i class:on={view.midiConnected}></i><span>{view.device}</span></div>
 </nav>
 
@@ -60,6 +63,7 @@
   .item { height: 36px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background 140ms, color 140ms; }
   .item:hover { background: var(--ivory); color: var(--ink); }
   .item.active { background: var(--paper-deep); border-color: var(--hairline); color: var(--ink); }
+  .badge { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); font-size: 11px; color: var(--accent); }
   .resume { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--ivory); text-align: left; cursor: pointer; transition: border-color 140ms; }
   .resume:hover { border-color: var(--accent); }
   .label { font-size: 12px; font-weight: 500; color: var(--accent); }
