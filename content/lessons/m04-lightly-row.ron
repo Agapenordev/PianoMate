@@ -1,0 +1,37 @@
+(
+    id: "m04-lightly-row",
+    title: "Lightly Row",
+    summary: "All five fingers from G down to C, with skips between the landmarks.",
+    source: "German folk song \"Hänschen klein\" (19th century)",
+    steps: [
+        Explain(
+            text: "Lightly Row starts on G, a landmark at the second line of the treble staff, and skips down to E. The whole song sits in the C five-finger position.",
+            show: Staff(Treble, ["C4", "E4", "G4"]),
+        ),
+        Quiz(
+            question: "G to E skips one key. What is that distance called?",
+            show: Staff(Treble, ["G4", "E4"]),
+            choices: ["A 2nd", "A 3rd", "A 5th"],
+            answer: 1,
+        ),
+        Play(
+            prompt: "The first half: skip down, step up to G.",
+            rh: "G4/1@5 E4@3 E4/2 | F4/1@4 D4@2 D4/2 | C4/1@1 D4@2 E4@3 F4@4 | G4@5 G4 G4/2",
+            beats_per_bar: 4,
+            hint: true,
+            tips: [
+                "A skip on the staff goes line to line: G and E are both on lines.",
+                "Bar three is a five-note climb, one finger per note.",
+            ],
+        ),
+        Play(
+            prompt: "The second half skips all the way home: C, E, G, then C.",
+            rh: "G4/1@5 E4@3 E4/2 | F4/1@4 D4@2 D4/2 | C4/1@1 E4@3 G4@5 G4 | C4/4@1",
+            beats_per_bar: 4,
+            tips: [
+                "C, E, G are all on lines or all skips: the notes of the C chord.",
+                "Play it lightly, as the title says: fingers close to the keys.",
+            ],
+        ),
+    ],
+)

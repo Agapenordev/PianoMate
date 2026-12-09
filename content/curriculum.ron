@@ -76,7 +76,7 @@
             image: "bach.jpg",
             emblem: "treble",
             part: "Foundations",
-            lessons: ["f02-grand-staff", "b02-c-d-e"],
+            lessons: ["f02-grand-staff", "b02-c-d-e", "m03-mary-lamb"],
         ),
         (
             id: "landmarks",
@@ -85,7 +85,7 @@
             image: "beethoven.jpg",
             emblem: "bass",
             part: "Foundations",
-            lessons: ["f03-landmarks", "rv1-middle-c-reading"],
+            lessons: ["f03-landmarks", "rv1-middle-c-reading", "m04-lightly-row"],
         ),
         (
             id: "skips-rests",
@@ -94,7 +94,7 @@
             image: "gachet.jpg",
             emblem: "rest",
             part: "Foundations",
-            lessons: ["f04-thirds-rests-c-chord"],
+            lessons: ["f04-thirds-rests-c-chord", "m05-au-clair"],
         ),
         (
             id: "bass-staccato",
@@ -103,7 +103,7 @@
             image: "renoir.jpg",
             emblem: "staccato",
             part: "Foundations",
-            lessons: ["f05-bass-c-staccato", "b03-bass-clef", "rv2-bass-reading"],
+            lessons: ["f05-bass-c-staccato", "b03-bass-clef", "rv2-bass-reading", "m06-brother-john"],
         ),
         (
             id: "eighths",
@@ -112,7 +112,7 @@
             image: "bach.jpg",
             emblem: "eighths",
             part: "Foundations",
-            lessons: ["f06-eighths-upbeats", "b04-keeping-the-beat"],
+            lessons: ["f06-eighths-upbeats", "b04-keeping-the-beat", "m07-jingle-bells"],
         ),
         (
             id: "face",
@@ -184,7 +184,7 @@
             image: "bach.jpg",
             emblem: "forte",
             part: "Foundations",
-            lessons: ["f14-primary-c"],
+            lessons: ["f14-primary-c", "m08-saints"],
         ),
         (
             id: "g-scale",
