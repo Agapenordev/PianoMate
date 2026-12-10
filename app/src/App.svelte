@@ -29,9 +29,14 @@
 
   // Keys held on the computer keyboard, released if the window loses focus mid-note.
   const held = new Set<string>();
+  let tabbing = false;
 
   function keydown(e: KeyboardEvent) {
     if (e.repeat) return e.preventDefault();
+    // A button reached with Tab gets Enter and Space itself; after a mouse click they stay shortcuts.
+    // (:focus-visible can't tell: the browser turns it on as soon as any key goes down.)
+    if (e.key === 'Tab') tabbing = true;
+    if ((e.key === 'Enter' || e.key === ' ') && tabbing && (e.target as HTMLElement).matches('button, a, input, [role=button]')) return;
     if (e.key === 'Enter') act({ type: 'next' });
     else if (e.key === 'Escape') act({ type: 'home' });
     else if (e.key === 'ArrowLeft' && $view?.screen === 1) act({ type: 'previous' });
@@ -55,7 +60,7 @@
   }
 </script>
 
-<svelte:window onkeydown={keydown} onkeyup={keyup} onblur={blur} />
+<svelte:window onkeydown={keydown} onkeyup={keyup} onblur={blur} onpointerdown={() => (tabbing = false)} />
 
 {#if $view}
   {@const v = $view}
