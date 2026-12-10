@@ -1,0 +1,37 @@
+(
+    id: "m03-mary-lamb",
+    title: "Mary Had a Little Lamb",
+    summary: "Three notes, C, D and E, read from the staff in a song you already know.",
+    source: "American nursery song, melody as published by Lowell Mason (1830s)",
+    steps: [
+        Explain(
+            text: "This whole song uses only C, D and E, plus one G. Thumb on Middle C, finger 2 on D, finger 3 on E, and finger 5 resting on G for the one time it is needed.",
+            show: Keyboard(["C4", "D4", "E4", "G4"]),
+        ),
+        Quiz(
+            question: "The song starts on this note. Which finger plays it?",
+            show: Staff(Treble, ["E4"]),
+            choices: ["Finger 1", "Finger 2", "Finger 3"],
+            answer: 2,
+        ),
+        Play(
+            prompt: "The first line: stepping down, then three E's.",
+            rh: "E4/1@3 D4@2 C4@1 D4@2 | E4@3 E4 E4/2 | D4/1@2 D4 D4/2 | E4/1@3 G4@5 G4/2",
+            beats_per_bar: 4,
+            hint: true,
+            tips: [
+                "Let each key come all the way up before you play it again.",
+                "The half notes last two beats: count them out loud.",
+            ],
+        ),
+        Play(
+            prompt: "The second line ends on C. Read it from the staff, without the marked keys.",
+            rh: "E4/1@3 D4@2 C4@1 D4@2 | E4@3 E4 E4 E4 | D4@2 D4 E4@3 D4@2 | C4/4@1",
+            beats_per_bar: 4,
+            tips: [
+                "Bar three turns back up to E before coming home: watch the notes, not your hand.",
+                "Hold the last C for all four beats.",
+            ],
+        ),
+    ],
+)

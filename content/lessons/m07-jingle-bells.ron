@@ -1,0 +1,37 @@
+(
+    id: "m07-jingle-bells",
+    title: "Jingle Bells",
+    summary: "The chorus, with a dotted rhythm and two quick eighths.",
+    source: "James Lord Pierpont, \"One Horse Open Sleigh\" (1857), chorus",
+    steps: [
+        Explain(
+            text: "The chorus stays in C position. Listen for the long-short pair (a dotted quarter and an eighth) and the two quick eighth notes near the end of each line.",
+            show: Keyboard(["C4", "D4", "E4", "F4", "G4"]),
+        ),
+        PlayRhythm(
+            prompt: "Tap the rhythm of the third bar: quarter, quarter, long, short.",
+            bpm: 80,
+            beats_per_bar: 4,
+            beats: [1.0, 1.0, 1.5, 0.5],
+        ),
+        Play(
+            prompt: "The first line of the chorus.",
+            rh: "E4/1@3 E4 E4/2 | E4/1 E4 E4/2 | E4/1@3 G4@5 C4/1.5@1 D4/0.5@2 | E4/4@3 | F4/1@4 F4 F4/1.5 F4/0.5 | F4/1 E4@3 E4 E4/0.5 E4 | E4/1 D4@2 D4 E4@3 | D4/2@2 G4@5",
+            beats_per_bar: 4,
+            hint: true,
+            tips: [
+                "Finger 3 plays seven E's in a row: stay loose and let the key bounce you up.",
+                "The jump from G down to C uses fingers 5 and 1: the hand does not move.",
+            ],
+        ),
+        Play(
+            prompt: "The second line ends at home on C.",
+            rh: "E4/1@3 E4 E4/2 | E4/1 E4 E4/2 | E4/1@3 G4@5 C4/1.5@1 D4/0.5@2 | E4/4@3 | F4/1@4 F4 F4 F4 | F4 E4@3 E4 E4/0.5 E4 | G4/1@5 G4 F4@4 D4@2 | C4/4@1",
+            beats_per_bar: 4,
+            tips: [
+                "Only the last two bars differ from the first line: G, G, F, D, then C.",
+                "Feel the beat in your body; the dotted note is longer than it looks.",
+            ],
+        ),
+    ],
+)

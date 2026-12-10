@@ -1,0 +1,2312 @@
+{
+  "theme": 0,
+  "keys": [
+    {
+      "note": 21,
+      "black": false,
+      "x": 0.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 22,
+      "black": true,
+      "x": 1.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 23,
+      "black": false,
+      "x": 1.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 24,
+      "black": false,
+      "x": 2.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C1",
+      "kbd": ""
+    },
+    {
+      "note": 25,
+      "black": true,
+      "x": 3.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 26,
+      "black": false,
+      "x": 3.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 27,
+      "black": true,
+      "x": 4.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 28,
+      "black": false,
+      "x": 4.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 29,
+      "black": false,
+      "x": 5.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 30,
+      "black": true,
+      "x": 6.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 31,
+      "black": false,
+      "x": 6.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 32,
+      "black": true,
+      "x": 7.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 33,
+      "black": false,
+      "x": 7.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 34,
+      "black": true,
+      "x": 8.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 35,
+      "black": false,
+      "x": 8.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 36,
+      "black": false,
+      "x": 9.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C2",
+      "kbd": ""
+    },
+    {
+      "note": 37,
+      "black": true,
+      "x": 10.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 38,
+      "black": false,
+      "x": 10.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 39,
+      "black": true,
+      "x": 11.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 40,
+      "black": false,
+      "x": 11.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 41,
+      "black": false,
+      "x": 12.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 42,
+      "black": true,
+      "x": 13.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 43,
+      "black": false,
+      "x": 13.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 44,
+      "black": true,
+      "x": 14.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 45,
+      "black": false,
+      "x": 14.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 46,
+      "black": true,
+      "x": 15.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 47,
+      "black": false,
+      "x": 15.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 48,
+      "black": false,
+      "x": 16.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C3",
+      "kbd": ""
+    },
+    {
+      "note": 49,
+      "black": true,
+      "x": 17.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 50,
+      "black": false,
+      "x": 17.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 51,
+      "black": true,
+      "x": 18.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 52,
+      "black": false,
+      "x": 18.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 53,
+      "black": false,
+      "x": 19.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 54,
+      "black": true,
+      "x": 20.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 55,
+      "black": false,
+      "x": 20.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 56,
+      "black": true,
+      "x": 21.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 57,
+      "black": false,
+      "x": 21.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 58,
+      "black": true,
+      "x": 22.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 59,
+      "black": false,
+      "x": 22.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 60,
+      "black": false,
+      "x": 23.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C4",
+      "kbd": "A"
+    },
+    {
+      "note": 61,
+      "black": true,
+      "x": 24.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "W"
+    },
+    {
+      "note": 62,
+      "black": false,
+      "x": 24.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "S"
+    },
+    {
+      "note": 63,
+      "black": true,
+      "x": 25.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "E"
+    },
+    {
+      "note": 64,
+      "black": false,
+      "x": 25.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "D"
+    },
+    {
+      "note": 65,
+      "black": false,
+      "x": 26.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "F"
+    },
+    {
+      "note": 66,
+      "black": true,
+      "x": 27.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "T"
+    },
+    {
+      "note": 67,
+      "black": false,
+      "x": 27.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "G"
+    },
+    {
+      "note": 68,
+      "black": true,
+      "x": 28.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "Y"
+    },
+    {
+      "note": 69,
+      "black": false,
+      "x": 28.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "H"
+    },
+    {
+      "note": 70,
+      "black": true,
+      "x": 29.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "U"
+    },
+    {
+      "note": 71,
+      "black": false,
+      "x": 29.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "J"
+    },
+    {
+      "note": 72,
+      "black": false,
+      "x": 30.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C5",
+      "kbd": "K"
+    },
+    {
+      "note": 73,
+      "black": true,
+      "x": 31.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "O"
+    },
+    {
+      "note": 74,
+      "black": false,
+      "x": 31.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "L"
+    },
+    {
+      "note": 75,
+      "black": true,
+      "x": 32.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": "P"
+    },
+    {
+      "note": 76,
+      "black": false,
+      "x": 32.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ";"
+    },
+    {
+      "note": 77,
+      "black": false,
+      "x": 33.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 78,
+      "black": true,
+      "x": 34.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 79,
+      "black": false,
+      "x": 34.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 80,
+      "black": true,
+      "x": 35.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 81,
+      "black": false,
+      "x": 35.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 82,
+      "black": true,
+      "x": 36.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 83,
+      "black": false,
+      "x": 36.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 84,
+      "black": false,
+      "x": 37.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C6",
+      "kbd": ""
+    },
+    {
+      "note": 85,
+      "black": true,
+      "x": 38.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 86,
+      "black": false,
+      "x": 38.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 87,
+      "black": true,
+      "x": 39.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 88,
+      "black": false,
+      "x": 39.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 89,
+      "black": false,
+      "x": 40.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 90,
+      "black": true,
+      "x": 41.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 91,
+      "black": false,
+      "x": 41.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 92,
+      "black": true,
+      "x": 42.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 93,
+      "black": false,
+      "x": 42.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 94,
+      "black": true,
+      "x": 43.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 95,
+      "black": false,
+      "x": 43.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 96,
+      "black": false,
+      "x": 44.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C7",
+      "kbd": ""
+    },
+    {
+      "note": 97,
+      "black": true,
+      "x": 45.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 98,
+      "black": false,
+      "x": 45.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 99,
+      "black": true,
+      "x": 46.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 100,
+      "black": false,
+      "x": 46.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 101,
+      "black": false,
+      "x": 47.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 102,
+      "black": true,
+      "x": 48.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 103,
+      "black": false,
+      "x": 48.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 104,
+      "black": true,
+      "x": 49.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 105,
+      "black": false,
+      "x": 49.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 106,
+      "black": true,
+      "x": 50.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 107,
+      "black": false,
+      "x": 50.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "",
+      "kbd": ""
+    },
+    {
+      "note": 108,
+      "black": false,
+      "x": 51.0,
+      "state": 0,
+      "hint": false,
+      "found": false,
+      "region": false,
+      "label": "C8",
+      "kbd": ""
+    }
+  ],
+  "showKbd": true,
+  "midiConnected": false,
+  "device": "No MIDI keyboard found. Click the keys or use the letters shown.",
+  "audioInfo": "test",
+  "screen": 1,
+  "page": 4,
+  "goals": [],
+  "goal": {
+    "title": "Virtuoso Anime and Film Arrangements",
+    "tagline": "Play big, fast solo arrangements in the style of Animenz.",
+    "blurb": "Arrangements like these ask for everything at once: a singing melody, a left hand that covers the whole keyboard, octaves, runs and leaps at speed. This road lays the foundations, builds technique in order, then teaches you to arrange by ear.",
+    "meta": "27 stages · 47 interactive lessons ready",
+    "image": "content/images/wave.jpg"
+  },
+  "progress": 0.0,
+  "progressText": "0 of 47 lessons · 27 stages on this road",
+  "progressShort": "0 of 47 lessons",
+  "streak": "",
+  "nextUp": {
+    "kicker": "Up next · Stage 1 · First Touch",
+    "title": "Your Hands and the Keyboard",
+    "source": "Sit well, number your fingers, and find high, low, loud and soft.",
+    "action": "Start",
+    "image": "content/images/renoir.jpg",
+    "emblem": ""
+  },
+  "stats": [
+    {
+      "value": "0",
+      "label": "Lessons completed"
+    },
+    {
+      "value": "0",
+      "label": "Notes you read fluently"
+    },
+    {
+      "value": "0 days",
+      "label": "Practice streak"
+    }
+  ],
+  "plan": [
+    {
+      "title": "Warm up: note reading",
+      "detail": "Middle C landmarks · 20 notes, about two minutes",
+      "done": false,
+      "kind": 0
+    },
+    {
+      "title": "Lesson: Your Hands and the Keyboard",
+      "detail": "Interactive, checked note by note",
+      "done": false,
+      "kind": 1
+    },
+    {
+      "title": "Sight-reading",
+      "detail": "Right hand · three new passages",
+      "done": false,
+      "kind": 4
+    },
+    {
+      "title": "Ear training",
+      "detail": "2nds and 3rds · 10 intervals",
+      "done": false,
+      "kind": 3
+    }
+  ],
+  "week": [
+    {
+      "label": "Tu",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "We",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "Th",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "Fr",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "Sa",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "Su",
+      "minutes": 0,
+      "today": false
+    },
+    {
+      "label": "Mo",
+      "minutes": 0,
+      "today": true
+    }
+  ],
+  "weekTotal": "0 minutes at the keys",
+  "partStages": [
+    {
+      "number": "1",
+      "title": "First Touch",
+      "source": "",
+      "blurb": "Sit well, number your fingers, find your way around the keys, count the four basic note values, and play your first melody under five fingers.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": true,
+      "emblem": "",
+      "done": 0,
+      "total": 5,
+      "state": 1
+    },
+    {
+      "number": "2",
+      "title": "Reading the Grand Staff",
+      "source": "",
+      "blurb": "Lines and spaces, the two clefs, Middle C between them, and counting in 4/4 and 3/4.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "3",
+      "title": "Clef Landmarks",
+      "source": "",
+      "blurb": "Use the clefs themselves as signposts, and read quickly in Middle C position.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "4",
+      "title": "Skips, Rests and the C Chord",
+      "source": "",
+      "blurb": "Spot 3rds at a glance, count silence, and put a chord under a melody.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "5",
+      "title": "The Bass Clef and Staccato",
+      "source": "",
+      "blurb": "Read C, D and E low in the bass, and play short, bouncing notes.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 3,
+      "state": 0
+    },
+    {
+      "number": "6",
+      "title": "Eighth Notes and Upbeats",
+      "source": "",
+      "blurb": "Two notes to a beat, tunes that start before the bar, and a chord that leans and resolves.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "7",
+      "title": "Spaces, F Chord and Arpeggios",
+      "source": "",
+      "blurb": "F-A-C-E in the treble spaces, the F chord, and an arpeggio across both hands.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "8",
+      "title": "Moving Up: Treble C",
+      "source": "",
+      "blurb": "Shift the right hand up an octave and read high on the staff.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "9",
+      "title": "G Position and the G Chord",
+      "source": "",
+      "blurb": "A new home for both hands, the G chord, and the bright Gsus4.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "10",
+      "title": "Sharps, Flats and Half Steps",
+      "source": "",
+      "blurb": "The black keys get names: half steps, whole steps, and the pattern behind every major five-finger scale.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "11",
+      "title": "Wider Intervals",
+      "source": "",
+      "blurb": "4ths, 5ths and 6ths, broken and blocked: reading by shape instead of by name.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "12",
+      "title": "The C Major Scale",
+      "source": "",
+      "blurb": "Eight notes with five fingers: the thumb crossing that every fast run depends on.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "13",
+      "title": "The G7 Chord",
+      "source": "",
+      "blurb": "The chord that pulls home: G7 and its resolution to C.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "14",
+      "title": "Primary Chords in C",
+      "source": "",
+      "blurb": "I, IV and V7: the three chords behind countless songs, and how to read them from a lead sheet.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "15",
+      "title": "The G Major Scale",
+      "source": "",
+      "blurb": "A scale with one sharp, its key signature, and a minuet from the Bach family notebook.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "16",
+      "title": "Primary Chords in G",
+      "source": "",
+      "blurb": "I, IV and V7 in G with the D7 chord, then a whole song from chord symbols.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "17",
+      "title": "Minor Keys",
+      "source": "",
+      "blurb": "A minor, the relative minor of C: the darker home behind most anime and film themes.",
+      "image": "content/images/chopin.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    }
+  ],
+  "roadTitle": "Foundations",
+  "roadLine": "Now: First Touch. Next: Reading the Grand Staff.",
+  "stages": [
+    {
+      "number": "1",
+      "title": "First Touch",
+      "source": "",
+      "blurb": "Sit well, number your fingers, find your way around the keys, count the four basic note values, and play your first melody under five fingers.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": true,
+      "emblem": "",
+      "done": 0,
+      "total": 5,
+      "state": 1
+    },
+    {
+      "number": "2",
+      "title": "Reading the Grand Staff",
+      "source": "",
+      "blurb": "Lines and spaces, the two clefs, Middle C between them, and counting in 4/4 and 3/4.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "3",
+      "title": "Clef Landmarks",
+      "source": "",
+      "blurb": "Use the clefs themselves as signposts, and read quickly in Middle C position.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "4",
+      "title": "Skips, Rests and the C Chord",
+      "source": "",
+      "blurb": "Spot 3rds at a glance, count silence, and put a chord under a melody.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "5",
+      "title": "The Bass Clef and Staccato",
+      "source": "",
+      "blurb": "Read C, D and E low in the bass, and play short, bouncing notes.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 3,
+      "state": 0
+    },
+    {
+      "number": "6",
+      "title": "Eighth Notes and Upbeats",
+      "source": "",
+      "blurb": "Two notes to a beat, tunes that start before the bar, and a chord that leans and resolves.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "7",
+      "title": "Spaces, F Chord and Arpeggios",
+      "source": "",
+      "blurb": "F-A-C-E in the treble spaces, the F chord, and an arpeggio across both hands.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "8",
+      "title": "Moving Up: Treble C",
+      "source": "",
+      "blurb": "Shift the right hand up an octave and read high on the staff.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "9",
+      "title": "G Position and the G Chord",
+      "source": "",
+      "blurb": "A new home for both hands, the G chord, and the bright Gsus4.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "10",
+      "title": "Sharps, Flats and Half Steps",
+      "source": "",
+      "blurb": "The black keys get names: half steps, whole steps, and the pattern behind every major five-finger scale.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "11",
+      "title": "Wider Intervals",
+      "source": "",
+      "blurb": "4ths, 5ths and 6ths, broken and blocked: reading by shape instead of by name.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "12",
+      "title": "The C Major Scale",
+      "source": "",
+      "blurb": "Eight notes with five fingers: the thumb crossing that every fast run depends on.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "13",
+      "title": "The G7 Chord",
+      "source": "",
+      "blurb": "The chord that pulls home: G7 and its resolution to C.",
+      "image": "content/images/renoir.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "14",
+      "title": "Primary Chords in C",
+      "source": "",
+      "blurb": "I, IV and V7: the three chords behind countless songs, and how to read them from a lead sheet.",
+      "image": "content/images/bach.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "15",
+      "title": "The G Major Scale",
+      "source": "",
+      "blurb": "A scale with one sharp, its key signature, and a minuet from the Bach family notebook.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "16",
+      "title": "Primary Chords in G",
+      "source": "",
+      "blurb": "I, IV and V7 in G with the D7 chord, then a whole song from chord symbols.",
+      "image": "content/images/gachet.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "17",
+      "title": "Minor Keys",
+      "source": "",
+      "blurb": "A minor, the relative minor of C: the darker home behind most anime and film themes.",
+      "image": "content/images/chopin.jpg",
+      "part": "Foundations",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "18",
+      "title": "Finger Independence",
+      "source": "Charles-Louis Hanon, The Virtuoso Pianist in 60 Exercises",
+      "blurb": "Hanon's opening exercises: equal strength and evenness in all ten fingers, the foundation of every fast passage.",
+      "image": "content/images/hanon.jpg",
+      "part": "Technique",
+      "partStart": true,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "19",
+      "title": "Scales and the Travelling Thumb",
+      "source": "Charles-Louis Hanon, The Virtuoso Pianist in 60 Exercises",
+      "blurb": "The thumb-under movement and the major scales, from Part II of Hanon. Runs and glittering passagework start here.",
+      "image": "content/images/hanon.jpg",
+      "part": "Technique",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "20",
+      "title": "Velocity",
+      "source": "Carl Czerny, Practical Method for Beginners, Op. 599, and The School of Velocity, Op. 299",
+      "blurb": "Czerny's studies, from Op. 599 to The School of Velocity: clean passagework at rising metronome marks.",
+      "image": "content/images/czerny.jpg",
+      "part": "Technique",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "21",
+      "title": "Octaves and Leaps",
+      "source": "Charles-Louis Hanon, The Virtuoso Pianist in 60 Exercises",
+      "blurb": "Wrist octaves, broken octaves and fast jumps, from Part III of Hanon: power and accuracy at full stretch.",
+      "image": "content/images/liszt.jpg",
+      "part": "Technique",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "22",
+      "title": "Both Hands Together",
+      "source": "Friedrich Burgmüller, 25 Easy and Progressive Studies, Op. 100; Johann Sebastian Bach and his circle, Notebook for Anna Magdalena Bach",
+      "blurb": "Melody in one hand, accompaniment in the other, with Burgmüller's studies and the two-part pieces of the Bach notebook.",
+      "image": "content/images/burgmuller.jpg",
+      "part": "Repertoire",
+      "partStart": true,
+      "emblem": "",
+      "done": 0,
+      "total": 1,
+      "state": 0
+    },
+    {
+      "number": "23",
+      "title": "First Classics",
+      "source": "Ludwig van Beethoven, Symphony No. 9 and the Bagatelles; Muzio Clementi, Six Sonatinas, Op. 36",
+      "blurb": "Pieces you know by ear, learned properly: Für Elise, then Clementi's sonatinas.",
+      "image": "content/images/beethoven.jpg",
+      "part": "Repertoire",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "24",
+      "title": "Concert Études",
+      "source": "Frédéric Chopin, Études, Op. 10 and Op. 25",
+      "blurb": "Chopin's études, one difficulty at a time: the last step before the hardest repertoire and transcriptions.",
+      "image": "content/images/chopin.jpg",
+      "part": "Repertoire",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 3,
+      "state": 0
+    },
+    {
+      "number": "25",
+      "title": "Chords and Progressions",
+      "source": "",
+      "blurb": "Triads, inversions and the handful of progressions behind almost every anime, film and pop song, in every key.",
+      "image": "content/images/gachet.jpg",
+      "part": "Arranging",
+      "partStart": true,
+      "emblem": "",
+      "done": 0,
+      "total": 3,
+      "state": 0
+    },
+    {
+      "number": "26",
+      "title": "Left-Hand Textures",
+      "source": "Carl Czerny, Practical Method for Beginners, Op. 599, and The School of Velocity, Op. 299; Charles-Louis Hanon, The Virtuoso Pianist in 60 Exercises",
+      "blurb": "Wide arpeggios, tenths and leaping bass-and-chord patterns: the orchestral left hand that fills out a solo arrangement.",
+      "image": "content/images/czerny.jpg",
+      "part": "Arranging",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    },
+    {
+      "number": "27",
+      "title": "Playing by Ear and Arranging",
+      "source": "",
+      "blurb": "Hear a melody and find it, work out its chords, and build your own solo version: tune on top, bass below, harmony in between.",
+      "image": "content/images/wave.jpg",
+      "part": "Arranging",
+      "partStart": false,
+      "emblem": "",
+      "done": 0,
+      "total": 2,
+      "state": 0
+    }
+  ],
+  "stage": {
+    "number": "1",
+    "title": "First Touch",
+    "source": "",
+    "blurb": "Sit well, number your fingers, find your way around the keys, count the four basic note values, and play your first melody under five fingers.",
+    "image": "content/images/renoir.jpg",
+    "part": "Foundations",
+    "partStart": true,
+    "emblem": "",
+    "done": 0,
+    "total": 5,
+    "state": 1
+  },
+  "stageKicker": "Stage 1 of 27 · Foundations",
+  "cards": [
+    {
+      "number": "1",
+      "title": "Your Hands and the Keyboard",
+      "summary": "Sit well, number your fingers, and find high, low, loud and soft.",
+      "done": false,
+      "stars": 0
+    },
+    {
+      "number": "2",
+      "title": "Finding Middle C",
+      "summary": "Read the pattern of black keys and find your home note.",
+      "done": false,
+      "stars": 0
+    },
+    {
+      "number": "3",
+      "title": "Counting: Quarter, Half and Whole Notes",
+      "summary": "The four note values every beginner piece is built from.",
+      "done": false,
+      "stars": 0
+    },
+    {
+      "number": "4",
+      "title": "Steps, Skips and the C Pentascale",
+      "summary": "2nds and 3rds, then five fingers on five notes in both hands.",
+      "done": false,
+      "stars": 0
+    },
+    {
+      "number": "5",
+      "title": "Ode to Joy",
+      "summary": "Your first real melody: Beethoven's theme under five fingers.",
+      "done": false,
+      "stars": 0
+    }
+  ],
+  "books": [
+    {
+      "title": "The Virtuoso Pianist in 60 Exercises",
+      "byline": "Charles-Louis Hanon · 1873",
+      "blurb": "Sixty patterns for independence, evenness and speed, then scales, arpeggios, repeated notes, trills and octaves. The daily warm-up of conservatories for a century and a half.",
+      "used": "Used in: Finger Independence, Scales and the Travelling Thumb, Left-Hand Textures, Octaves and Leaps",
+      "image": "content/images/hanon.jpg"
+    },
+    {
+      "title": "Practical Method for Beginners, Op. 599, and The School of Velocity, Op. 299",
+      "byline": "Carl Czerny · 1839",
+      "blurb": "Beethoven's pupil and Liszt's teacher wrote the studies that turn finger exercises into music: short pieces that each drill one difficulty at rising speed.",
+      "used": "Used in: Velocity, Left-Hand Textures",
+      "image": "content/images/czerny.jpg"
+    },
+    {
+      "title": "Notebook for Anna Magdalena Bach",
+      "byline": "Johann Sebastian Bach and his circle · 1725",
+      "blurb": "The Bach family's own teaching album: minuets, marches and chorales that teach two independent hands and a singing line.",
+      "used": "Used in: Both Hands Together",
+      "image": "content/images/bach.jpg"
+    },
+    {
+      "title": "Symphony No. 9 and the Bagatelles",
+      "byline": "Ludwig van Beethoven · 1824",
+      "blurb": "Melodies everyone already knows by ear, which makes them the best first music to read: you hear at once when a note is wrong.",
+      "used": "Used in: First Classics",
+      "image": "content/images/beethoven.jpg"
+    },
+    {
+      "title": "25 Easy and Progressive Studies, Op. 100",
+      "byline": "Friedrich Burgmüller · 1852",
+      "blurb": "Character pieces with names like Arabesque and Ballade. Each teaches a touch or a texture inside real music, with melody and accompaniment in both hands.",
+      "used": "Used in: Both Hands Together",
+      "image": "content/images/burgmuller.jpg"
+    },
+    {
+      "title": "Six Sonatinas, Op. 36",
+      "byline": "Muzio Clementi · 1797",
+      "blurb": "The classic bridge from studies to sonatas: scales, broken chords and phrasing at full tempo, in complete three-movement works.",
+      "used": "Used in: First Classics",
+      "image": "content/images/clementi.jpg"
+    },
+    {
+      "title": "Études, Op. 10 and Op. 25",
+      "byline": "Frédéric Chopin · 1833",
+      "blurb": "The summit of piano technique: wide arpeggios, double notes, octaves and leaps, written as concert music. This is the vocabulary virtuoso arrangements are built from.",
+      "used": "Used in: Concert Études",
+      "image": "content/images/chopin.jpg"
+    }
+  ],
+  "calibration": {
+    "number": "",
+    "title": "Calibrate timing",
+    "summary": "Tap along with a click so rhythm exercises judge you fairly on this device.",
+    "done": false,
+    "stars": 0
+  },
+  "names": false,
+  "readingLevels": [
+    "Middle C landmarks",
+    "Treble staff",
+    "Bass staff",
+    "Both staves, ledger lines"
+  ],
+  "readingLevel": 0,
+  "readingStats": [
+    {
+      "value": "–",
+      "label": "Accuracy"
+    },
+    {
+      "value": "–",
+      "label": "Average answer"
+    },
+    {
+      "value": "0 / 10",
+      "label": "Notes mastered"
+    }
+  ],
+  "weakNotes": [],
+  "earLevels": [
+    "2nds and 3rds",
+    "2nds to 5ths",
+    "All intervals to the octave"
+  ],
+  "earLevel": 0,
+  "earStats": [
+    {
+      "value": "–",
+      "label": "Right first time"
+    },
+    {
+      "value": "0",
+      "label": "Intervals heard"
+    }
+  ],
+  "readingArt": "content/images/bach.jpg",
+  "earArt": "content/images/gachet.jpg",
+  "drill": {
+    "title": "",
+    "level": "",
+    "count": 0,
+    "total": 0,
+    "correct": 0,
+    "prompt": "",
+    "feedback": "",
+    "feedbackGood": false,
+    "finished": false,
+    "score": "",
+    "detail": "",
+    "advice": ""
+  },
+  "lessonTitle": "Finding Middle C",
+  "lessonSource": "",
+  "step": 3,
+  "stepCount": 6,
+  "stepKinds": [
+    0,
+    0,
+    2,
+    1,
+    0,
+    2
+  ],
+  "kind": 1,
+  "body": "Which note sits just left of every group of two black keys?",
+  "staff": [],
+  "figure": "",
+  "diagramKeys": [
+    {
+      "x": 0.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 48,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 49,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 1.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 50,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 51,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 2.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 52,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 3.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 53,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 54,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 4.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 55,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 56,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 5.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 57,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 58,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 6.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 59,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 7.0,
+      "black": false,
+      "label": "you",
+      "marked": true,
+      "note": 60,
+      "found": false,
+      "middle": true,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 61,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 8.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 62,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 63,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 9.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 64,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 10.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 65,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 66,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 11.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 67,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 68,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 12.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 69,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 70,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 13.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 71,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 14.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 72,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 73,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 15.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 74,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 75,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 16.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 76,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 17.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 77,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 78,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 18.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 79,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 80,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 19.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 81,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": true,
+      "label": "",
+      "marked": false,
+      "note": 82,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    },
+    {
+      "x": 20.0,
+      "black": false,
+      "label": "",
+      "marked": false,
+      "note": 83,
+      "found": false,
+      "middle": false,
+      "hand": 0
+    }
+  ],
+  "diagramArcs": [
+    {
+      "x1": 7.5,
+      "x2": 0.5,
+      "label": "lower",
+      "row": 0
+    },
+    {
+      "x1": 7.5,
+      "x2": 20.5,
+      "label": "higher",
+      "row": 0
+    }
+  ],
+  "diagramWhites": 21.0,
+  "diagramRows": 1,
+  "handsLit": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "staffSpaces": 0.0,
+  "staffRows": 0.0,
+  "marks": [],
+  "choices": [
+    {
+      "text": "F",
+      "state": 0
+    },
+    {
+      "text": "C",
+      "state": 0
+    },
+    {
+      "text": "A",
+      "state": 0
+    }
+  ],
+  "canContinue": false,
+  "action": "Continue",
+  "feedback": "",
+  "feedbackGood": true,
+  "hasNext": true,
+  "calibrationTaps": 0,
+  "calibrationResult": "",
+  "showPiano": false,
+  "echoMidi": false,
+  "metronomeOn": false,
+  "metronomeBpm": 80,
+  "metronomeBeats": 4,
+  "lessonStars": 0,
+  "starHint": "",
+  "chordLevels": [
+    "C, F and G",
+    "All major chords",
+    "Major and minor",
+    "Inversions"
+  ],
+  "chordLevel": 0,
+  "chordStats": [
+    {
+      "value": "0",
+      "label": "Rounds played"
+    },
+    {
+      "value": "Not yet",
+      "label": "Today"
+    }
+  ],
+  "chordArt": "content/images/gachet.jpg",
+  "sightLevels": [
+    "Right hand",
+    "Left hand",
+    "Hands take turns",
+    "Melody and bass",
+    "F and D major"
+  ],
+  "sightLevel": 0,
+  "sightStats": [
+    {
+      "value": "0",
+      "label": "Rounds played"
+    },
+    {
+      "value": "Not yet",
+      "label": "Today"
+    }
+  ],
+  "rhythmLevels": [
+    "Quarters and halves",
+    "With eighths",
+    "With dotted notes"
+  ],
+  "rhythmLevel": 0,
+  "rhythmStats": [
+    {
+      "value": "0",
+      "label": "Rounds played"
+    },
+    {
+      "value": "Not yet",
+      "label": "Today"
+    }
+  ],
+  "sightArt": "content/images/renoir.jpg",
+  "rhythmArt": "content/images/beethoven.jpg",
+  "inTime": false,
+  "tempo": 100,
+  "sideKeys": [],
+  "sideWhites": 0.0,
+  "sideHands": [],
+  "sideFacts": [],
+  "sideTips": []
+}

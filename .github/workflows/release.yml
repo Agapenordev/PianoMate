@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag like v0.1.0 to build Windows and Linux packages and publish them as a GitHub release.
+# Push a tag like v0.2.0: builds the Windows installer and the Linux AppImage, signs them for the
+# in-app updater and publishes them, with latest.json, as a GitHub release.
 on:
   push:
     tags: ["v*"]
@@ -15,43 +16,46 @@ env:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-22.04 # older glibc, so the binary runs on more distributions
-            name: linux-x86_64
-            exe: pianomate
-          - os: windows-latest
-            name: windows-x86_64
-            exe: pianomate.exe
+        os: [ubuntu-22.04, windows-latest] # 22.04: older glibc, so the AppImage runs on more distributions
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
 
       - name: Linux build dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libfontconfig1-dev libxkbcommon-dev
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev
 
-      - run: cargo test --release
-      - run: cargo build --release
-
-      - name: Package
+      # Before anything compiles: the build checks that every bundled resource exists.
+      - name: SoundFont
         shell: bash
         run: |
-          dir="PianoMate-${GITHUB_REF_NAME}-${{ matrix.name }}"
-          mkdir -p "$dir/assets"
-          cp "target/release/${{ matrix.exe }}" README.md LICENSE "$dir/"
-          cp -r content "$dir/"
-          curl -fsSL "$SF2_URL/GeneralUser-GS.sf2" -o "$dir/assets/piano.sf2"
-          curl -fsSL "$SF2_URL/documentation/LICENSE.txt" -o "$dir/assets/SoundFont-LICENSE.txt"
-          if [ "$RUNNER_OS" = Windows ]; then
-            7z a "$dir.zip" "$dir" > /dev/null && echo "ASSET=$dir.zip" >> "$GITHUB_ENV"
-          else
-            tar czf "$dir.tar.gz" "$dir" && echo "ASSET=$dir.tar.gz" >> "$GITHUB_ENV"
-          fi
+          mkdir -p assets
+          curl -fsSL "$SF2_URL/GeneralUser-GS.sf2" -o assets/piano.sf2
+          curl -fsSL "$SF2_URL/documentation/LICENSE.txt" -o assets/SoundFont-LICENSE.txt
 
-      - uses: softprops/action-gh-release@v2
+      - run: npm ci
+        working-directory: app
+      - run: cargo test --release
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
-          files: ${{ env.ASSET }}
-          generate_release_notes: true
+          projectPath: crates/pianomate
+          tauriScript: npx --yes @tauri-apps/cli@2
+          tagName: ${{ github.ref_name }}
+          releaseName: PianoMate ${{ github.ref_name }}
+          releaseBody: "Windows: run the -setup.exe installer. Linux: download the .AppImage, make it executable and run it. Installed copies update themselves from Settings."
+          releaseDraft: false
+          includeUpdaterJson: true

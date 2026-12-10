@@ -1,0 +1,42 @@
+(
+    id: "m05-au-clair",
+    title: "Au Clair de la Lune",
+    summary: "A French moonlight song with the C chord held in the left hand.",
+    source: "French folk song (18th century)",
+    steps: [
+        Explain(
+            text: "The right hand plays the tune in C position. The left hand holds the C chord, C, E and G, under the long notes, so you hear melody and harmony together.",
+            show: Keyboard(["C3", "E3", "G3", "C4", "D4", "E4", "F4", "G4"]),
+        ),
+        Play(
+            prompt: "The right hand alone: the first phrase.",
+            rh: "C4/1@1 C4 C4 D4@2 | E4/2@3 D4@2 | C4/1@1 E4@3 D4@2 D4 | C4/4@1",
+            beats_per_bar: 4,
+            hint: true,
+            tips: [
+                "Three repeated C's: keep the thumb relaxed and let the key lift each time.",
+                "Bar three skips from C up to E, then steps down.",
+            ],
+        ),
+        Play(
+            prompt: "Now add the left hand: hold the C chord for each whole bar.",
+            rh: "C4/1@1 C4 C4 D4@2 | E4/2@3 D4@2 | C4/1@1 E4@3 D4@2 D4 | C4/4@1",
+            lh: "C3+E3+G3/4@5+3+1 | C3+E3+G3/4 | C3+E3+G3/4 | C3+E3+G3/4",
+            beats_per_bar: 4,
+            tips: [
+                "Press all three left-hand keys at exactly the same moment, together with the right hand.",
+                "Keep the chord down while the right hand moves: it should sound for the whole bar.",
+            ],
+        ),
+        Play(
+            prompt: "The middle phrase rises to G, then steps down to C.",
+            rh: "G4/1@5 G4 G4 G4 | D4/2@2 D4 | G4/1@5 F4@4 E4@3 D4@2 | C4/4@1",
+            lh: "C3+E3+G3/4@5+3+1 | C3+E3+G3/4 | C3+E3+G3/4 | C3+E3+G3/4",
+            beats_per_bar: 4,
+            tips: [
+                "Four G's with finger 5: keep it curved so it does not collapse.",
+                "Bar three is the same five-note scale as before, coming down.",
+            ],
+        ),
+    ],
+)

@@ -1,0 +1,79 @@
+/* Tokens copied from crates/pianomate/ui/theme.slint: a piano on a dark stage under one warm light.
+   The accent always means "now". Green and red only mean right and wrong. The score sits on an ivory sheet in both themes. */
+@font-face { font-family: Bravura; src: url(./fonts/Bravura.otf); }
+@font-face { font-family: Figtree; font-weight: 400; src: url(./fonts/Figtree-Regular.ttf); }
+@font-face { font-family: Figtree; font-weight: 500; src: url(./fonts/Figtree-Medium.ttf); }
+@font-face { font-family: Figtree; font-weight: 600; src: url(./fonts/Figtree-SemiBold.ttf); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; src: url(./fonts/InstrumentSerif-Regular.ttf); }
+
+:root {
+  --on-accent: #17130c;
+  --sheet: #f8f5ee;
+  --sheet-ink: #1a1917;
+  --sheet-line: #ddd8cc;
+  --sheet-good: #1d7a4b;
+  --sheet-bad: #c0262d;
+  --sheet-now: #b06d0b;
+  --key-white: #fbf9f4;
+  --key-black: #18181a;
+  --key-edge: #00000040;
+  --key-text: #1a1917;
+  --rh: #f2c66d;
+  --rh-deep: #a86a0c;
+  --lh: #9fcbea;
+  --lh-deep: #2c6a8e;
+  --found: #a6dcbd;
+  --found-deep: #1d7a4b;
+  --wrong-key: #f0b4b0;
+  --wrong-key-deep: #b3262c;
+  --picture: #0d0d0f;
+  --picture-ink: #f4f2ee;
+  --picture-muted: #c9c7c2;
+  --picture-accent: #f2b24c;
+  --felt: #7a1f24;
+  --sans: Figtree, sans-serif;
+  --serif: 'Instrument Serif', serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #121214;
+  --ivory: #19191c;
+  --raised: #202024;
+  --paper-deep: #26262b;
+  --hairline: #2c2c31;
+  --ink: #ededee;
+  --muted: #a1a1a8;
+  --faint: #5f5f67;
+  --accent: #f2b24c;
+  --accent-soft: #33291a;
+  --good: #4cc38a;
+  --good-soft: #16301f;
+  --bad: #ef6b6f;
+  --on-ink: #121214;
+  --night: #0d0d0f;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f6f6f4;
+  --ivory: #ffffff;
+  --raised: #fbfbfa;
+  --paper-deep: #ececea;
+  --hairline: #e2e2de;
+  --ink: #171719;
+  --muted: #5b5b62;
+  --faint: #a6a6ad;
+  --accent: #9a6210;
+  --accent-soft: #f6ead4;
+  --good: #15803d;
+  --good-soft: #dcf2e3;
+  --bad: #c42b2b;
+  --on-ink: #ffffff;
+  --night: #efefed;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 14px/1.45 var(--sans); -webkit-font-smoothing: antialiased; user-select: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

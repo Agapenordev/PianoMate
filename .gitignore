@@ -3,3 +3,9 @@
 # Your own copy of a method book and its page scans: personal, never commit or publish.
 /assets/book/
 /*.pdf
+/.superpowers/
+/app/node_modules/
+/app/dist/
+/app/test-results/
+/app/playwright-report/
+/crates/pianomate/gen/

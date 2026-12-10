@@ -21,6 +21,7 @@ Status as of v0.1.0. Items are roughly in priority order within each section. Wa
   - Light and dark themes.
   - MIDI hot-plug, computer-key input, an optional on-screen piano.
   - Windows and Linux release packages.
+- **Redesign.** A dark-stage look: graphite surfaces, one amber "now" accent, Figtree and Instrument Serif, the score on an ivory sheet, and progress drawn as a strip of piano keys.
 
 ## Next: v0.2 (finishing the Foundations)
 
